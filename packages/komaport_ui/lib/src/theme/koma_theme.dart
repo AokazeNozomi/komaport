@@ -202,6 +202,7 @@ abstract final class KomaPortTheme {
 
   static CupertinoThemeData cupertinoTheme(Brightness brightness) {
     final p = brightness == Brightness.dark ? KomaPalette.dark() : KomaPalette.light();
+    const baseText = CupertinoTextThemeData();
     return CupertinoThemeData(
       brightness: brightness,
       primaryColor: p.accent,
@@ -210,26 +211,26 @@ abstract final class KomaPortTheme {
       barBackgroundColor: p.sidebarTint,
       textTheme: CupertinoTextThemeData(
         primaryColor: p.accent,
-        textStyle: TextStyle(
+        textStyle: baseText.textStyle.copyWith(
           fontSize: 15,
           color: p.labelPrimary,
           letterSpacing: -0.15,
           decoration: TextDecoration.none,
         ),
-        navTitleTextStyle: TextStyle(
+        navTitleTextStyle: baseText.navTitleTextStyle.copyWith(
           fontSize: 17,
           fontWeight: FontWeight.w600,
           color: p.labelPrimary,
           decoration: TextDecoration.none,
         ),
-        navLargeTitleTextStyle: TextStyle(
+        navLargeTitleTextStyle: baseText.navLargeTitleTextStyle.copyWith(
           fontSize: 28,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.65,
           color: p.labelPrimary,
           decoration: TextDecoration.none,
         ),
-        actionTextStyle: TextStyle(
+        actionTextStyle: baseText.actionTextStyle.copyWith(
           fontSize: 15,
           fontWeight: FontWeight.w500,
           color: p.accent,
