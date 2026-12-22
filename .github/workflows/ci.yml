@@ -164,7 +164,7 @@ jobs:
         run: flutter build web --release --base-href="/${{ github.event.repository.name }}/"
 
       - name: Upload Web Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-web
           path: build/web
@@ -215,7 +215,7 @@ jobs:
           mv build/app/outputs/bundle/release/app-release.aab "build/app/outputs/bundle/release/komaport-${{ github.ref_name }}-android.aab"
 
       - name: Upload Android Artifacts
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-android
           path: |
@@ -267,7 +267,7 @@ jobs:
           zip -r "komaport-${{ github.ref_name }}-ios.ipa" Payload
 
       - name: Upload IPA
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-ios
           path: build/ios/iphoneos/komaport-*.ipa
@@ -313,7 +313,7 @@ jobs:
             "build/komaport-${{ github.ref_name }}-macos.zip"
 
       - name: Upload macOS Archive
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-macos
           path: build/komaport-*-macos.zip
@@ -364,7 +364,7 @@ jobs:
         shell: pwsh
 
       - name: Upload Windows Archive
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-windows-x64
           path: build/komaport-*-windows-x64.zip
@@ -413,7 +413,7 @@ jobs:
           tar -czf "build/komaport-${{ github.ref_name }}-linux-x64.tar.gz" -C build/linux/x64/release/bundle .
 
       - name: Upload Linux Archive
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-linux-x64
           path: build/komaport-*-linux-x64.tar.gz
@@ -493,7 +493,7 @@ jobs:
           Compress-Archive -Path packages/komaport_cli/build/cli/bundle/* -DestinationPath "build/cli-out/komaport-${{ github.ref_name }}-cli-${{ matrix.label }}.zip"
 
       - name: Upload CLI Archive
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: komaport-${{ github.ref_name }}-cli-${{ matrix.label }}
           path: build/cli-out/*
