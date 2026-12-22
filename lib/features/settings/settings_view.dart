@@ -4,26 +4,20 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:komaport/features/settings/settings_controller.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Monochrome Liquid Glass settings dialog/view modeled directly on LockBox's
-/// `SettingsView`: solid inset-grouped sections, `GlassSegmentedControl` for
-/// appearance, and `GlassSwitch` for content filtering.
+/// Apple Liquid Glass settings modal sheet presented via [GlassModalSheet.show]
+/// with solid inset-grouped sections, [GlassSegmentedControl] for appearance,
+/// and [GlassSwitch] for content policy.
 final class SettingsSheet extends ConsumerWidget {
   const SettingsSheet({super.key});
 
   static Future<void> show(BuildContext context) {
     final KomaPalette p = KomaPalette.of(context);
-    return showDialog<void>(
+    return GlassModalSheet.show<void>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: p.isDark ? 0.56 : 0.28),
-      builder: (BuildContext context) => Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520, maxHeight: 620),
-          child: const Padding(
-            padding: EdgeInsetsDirectional.all(20),
-            child: SettingsSheet(),
-          ),
-        ),
-      ),
+      halfSize: 0.68,
+      expandedColor: p.backdropMid,
+      expandedDarkColor: p.backdropMid,
+      builder: (BuildContext context) => const SettingsSheet(),
     );
   }
 
@@ -34,35 +28,35 @@ final class SettingsSheet extends ConsumerWidget {
     final SettingsController controller = ref.read(settingsControllerProvider.notifier);
 
     return Material(
-      color: Colors.transparent,
-      child: ClipRRect(
-        borderRadius: BorderRadiusDirectional.circular(28),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: p.backdropMid,
-            borderRadius: BorderRadiusDirectional.circular(28),
-            border: komaBorder(p.hairline, width: 1),
-          ),
+      type: MaterialType.transparency,
+      child: Align(
+        alignment: AlignmentDirectional.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(22, 18, 16, 12),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 16, 10),
                 child: Row(
                   children: <Widget>[
                     Text('Settings', style: Theme.of(context).textTheme.titleLarge),
                     const Spacer(),
-                    IconButton(
-                      tooltip: 'Close',
+                    GlassIconButton(
+                      surfaceStyle: GlassSurfaceStyle.solid,
+                      color: p.sidebarSelection,
+                      size: 36,
+                      iconSize: 16,
+                      semanticLabel: 'Close',
+                      icon: KomaIcon(KomaGlyph.close, size: 16, color: p.labelPrimary),
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: KomaIcon(KomaGlyph.close, size: 17, color: p.labelSecondary),
                     ),
                   ],
                 ),
               ),
               Flexible(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 18, 22),
+                  padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 18, 24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
@@ -124,6 +118,7 @@ final class SettingsSheet extends ConsumerWidget {
                             trailing: Text(
                               '0.1.0',
                               style: TextStyle(
+                                fontSize: 14,
                                 color: p.labelSecondary,
                                 fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
                               ),
@@ -131,7 +126,7 @@ final class SettingsSheet extends ConsumerWidget {
                           ),
                           GlassListTile(
                             title: Text('Extension Runtime', style: TextStyle(color: p.labelPrimary)),
-                            trailing: Text('Unisource', style: TextStyle(color: p.labelSecondary)),
+                            trailing: Text('Unisource', style: TextStyle(fontSize: 14, color: p.labelSecondary)),
                           ),
                         ],
                       ),

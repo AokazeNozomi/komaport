@@ -8,8 +8,9 @@ import 'package:komaport/features/migration/migration_extensions_view.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Primary Migrate workspace view transitioning smoothly from LockBox-styled
-/// empty state to backup setup, extension selection, match review, and export.
+/// Primary Migrate workspace view transitioning smoothly from Apple Liquid
+/// Glass empty state to backup setup, extension selection, match review, and
+/// export (using [GlassToast.show] for save confirmation).
 final class MigrateView extends ConsumerWidget {
   const MigrateView({
     required this.onManageExtensions,
@@ -75,7 +76,7 @@ final class _BackupSetupView extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 740),
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 96),
+          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 112),
           children: <Widget>[
             Row(
               children: <Widget>[
@@ -108,13 +109,11 @@ final class _BackupSetupView extends StatelessWidget {
                       fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
                     ),
                   ),
-                  trailing: KomaTextAction(
-                    label: 'Library',
-                    onPressed: () => BackupLibrarySheet.show(
-                      context,
-                      fileName: migration.fileName ?? 'Backup',
-                      entries: migration.libraryEntries,
-                    ),
+                  trailing: GlassListTile.chevron,
+                  onTap: () => BackupLibrarySheet.show(
+                    context,
+                    fileName: migration.fileName ?? 'Backup',
+                    entries: migration.libraryEntries,
                   ),
                 ),
               ],
@@ -190,7 +189,6 @@ final class _MigrationCompleteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final KomaPalette p = KomaPalette.of(context);
     final ConversionReport? report = migration.report;
     final int transferred =
         report?.entries
@@ -213,11 +211,9 @@ final class _MigrationCompleteView extends StatelessWidget {
       onPrimary: () async {
         final bool saved = await controller.saveOutputBackup();
         if (saved && context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Backup saved', style: TextStyle(color: p.labelPrimary)),
-              backgroundColor: p.surface,
-            ),
+          GlassToast.show(
+            context,
+            message: 'Backup saved',
           );
         }
       },

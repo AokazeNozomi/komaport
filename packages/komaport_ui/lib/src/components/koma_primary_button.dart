@@ -1,10 +1,10 @@
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-/// Prominent sapphire Liquid Glass pill CTA (`borderRadius: 25`) matching
-/// LockBox's primary button restraint.
+/// Prominent sapphire Apple Liquid Glass capsule CTA (`borderRadius: 25`)
+/// adhering to iOS 26 HIG primary-action restraint.
 final class KomaPrimaryButton extends StatelessWidget {
   const KomaPrimaryButton({
     required this.label,
@@ -63,7 +63,7 @@ final class KomaPrimaryButton extends StatelessWidget {
   }
 }
 
-/// Monochrome Liquid Glass secondary pill button.
+/// Monochrome Apple Liquid Glass capsule button for secondary actions.
 final class KomaSecondaryButton extends StatelessWidget {
   const KomaSecondaryButton({
     required this.label,
@@ -123,7 +123,8 @@ final class KomaSecondaryButton extends StatelessWidget {
   }
 }
 
-/// Borderless text action button styled with sapphire or semantic tint.
+/// Native borderless Apple Cupertino text action with opacity press feedback
+/// (zero Material ripples).
 final class KomaTextAction extends StatelessWidget {
   const KomaTextAction({
     required this.label,
@@ -149,14 +150,10 @@ final class KomaTextAction extends StatelessWidget {
         ? p.labelSecondary
         : p.accent;
 
-    return TextButton(
+    return CupertinoButton(
       onPressed: onPressed,
-      style: TextButton.styleFrom(
-        foregroundColor: color,
-        padding: const EdgeInsetsDirectional.symmetric(horizontal: 10, vertical: 6),
-        minimumSize: const Size(0, 32),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 10, vertical: 6),
+      minimumSize: const Size(0, 32),
       child: Text(
         label,
         style: TextStyle(

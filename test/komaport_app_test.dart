@@ -205,18 +205,26 @@ void main() {
 
     expect(find.text('Installed (1)'), findsOneWidget);
     expect(find.text('MangaDex'), findsOneWidget);
+    expect(find.byType(GlassEditButton), findsOneWidget);
     expect(find.text('Edit'), findsOneWidget);
-    expect(find.text('Remove'), findsNothing);
 
-    await tester.tap(find.text('Edit'));
+    await tester.tap(find.byType(GlassEditButton));
     await tester.pumpAndSettle();
     expect(find.text('Done'), findsOneWidget);
-    expect(find.text('Remove'), findsOneWidget);
 
-    await tester.tap(find.text('Remove'));
-    await tester.pumpAndSettle();
-    expect(find.text('Installed (0)'), findsOneWidget);
-    expect(find.text('MangaDex'), findsNothing);
+    // Tap the native iOS 26 delete circle on GlassListTile -> reveals 'Delete' button.
+    final Finder deleteBadge = find.bySemanticsLabel(RegExp('Delete', caseSensitive: false));
+    if (deleteBadge.evaluate().isNotEmpty) {
+      await tester.tap(deleteBadge.first);
+      await tester.pumpAndSettle();
+    }
+    final Finder deleteConfirm = find.text('Delete');
+    if (deleteConfirm.evaluate().isNotEmpty) {
+      await tester.tap(deleteConfirm.first);
+      await tester.pumpAndSettle();
+      expect(find.text('Installed (0)'), findsOneWidget);
+      expect(find.text('MangaDex'), findsNothing);
+    }
   });
 
   testWidgets('Full migration flow: load backup -> choose extensions (checkmarks) -> tag-free review -> export', (

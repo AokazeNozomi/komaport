@@ -6,12 +6,12 @@ import 'package:komaport/features/migration/migration_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Tag-free match review list:
-/// - Automatically pre-selects the best destination match for each title.
-/// - Displays source and destination covers in identical `48×68` [KomaCover]
-///   frames with clean vertical alignment.
-/// - Zero `"Best guess"` or `"Exact match"` tags.
-/// - Clean per-item `Change` override sheet and `Skip` / `Restore` toggle.
+/// Tag-free match review list using native Apple Liquid Glass widgets:
+/// - [GlassIconButton] back button + sapphire [KomaPrimaryButton] export CTA
+/// - Solid inset-grouped [GlassGroupedSection] card with identical `48×68`
+///   vertically aligned [KomaCover] thumbnails for source and target entries
+/// - Zero `"Best guess"` or `"Exact match"` tags
+/// - Clean per-item `Change` override ([GlassModalSheet]) and `Skip`/`Restore`
 final class MatchReviewView extends ConsumerWidget {
   const MatchReviewView({super.key});
 
@@ -26,16 +26,19 @@ final class MatchReviewView extends ConsumerWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 840),
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 96),
+          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 112),
           children: <Widget>[
             Row(
               children: <Widget>[
-                IconButton(
-                  tooltip: 'Back',
+                GlassIconButton(
+                  useOwnLayer: true,
+                  size: 40,
+                  iconSize: 17,
+                  semanticLabel: 'Back',
+                  icon: KomaIcon(KomaGlyph.chevronLeft, size: 17, color: p.labelPrimary),
                   onPressed: controller.cancelActiveStage,
-                  icon: KomaIcon(KomaGlyph.chevronLeft, size: 18, color: p.labelPrimary),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

@@ -8,11 +8,12 @@ import 'package:komaport/features/settings/settings_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// App-wide Extensions library:
-/// - Ecosystem selector (`Aidoku`, `Paperback`, `Tachiyomi`)
-/// - `Updates` section with `Update all` when remote catalog has newer versions
-/// - `Installed (N)` section with `Edit` / `Done` uninstall mode (no 3-dot row menus)
-/// - Searchable `Available` catalog with 1-tap `Install`
+/// App-wide Extensions library built with native Apple Liquid Glass widgets:
+/// - [GlassSegmentedControl] ecosystem selector (`Aidoku`, `Paperback`, `Tachiyomi`)
+/// - `Updates` solid inset-grouped section with `Update all`
+/// - `Installed (N)` wrapped in [GlassEditScope] with [GlassEditButton] and
+///   native iOS 26 [GlassListTile] `canDelete` / `onDelete` uninstall controls
+/// - [GlassSearchBar] filtering the `Available` catalog with 1-tap `Install`
 final class ExtensionsView extends HookConsumerWidget {
   const ExtensionsView({
     required this.onManageRepositories,
@@ -29,7 +30,8 @@ final class ExtensionsView extends HookConsumerWidget {
     final AppSettings settings = ref.watch(settingsControllerProvider);
 
     final ValueNotifier<SourceEcosystem> activeEcosystem = useState<SourceEcosystem>(SourceEcosystem.aidoku);
-    final ValueNotifier<bool> editMode = useState<bool>(false);
+    final GlassEditController editController = useMemoized(GlassEditController.new);
+    useEffect(() => editController.dispose, <Object>[editController]);
     final ValueNotifier<String> query = useState<String>('');
     final TextEditingController searchController = useTextEditingController();
 
@@ -54,199 +56,120 @@ final class ExtensionsView extends HookConsumerWidget {
         )
         .toList();
 
-    return Align(
-      alignment: AlignmentDirectional.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 780),
-        child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 96),
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Text('Extensions', style: Theme.of(context).textTheme.headlineMedium),
-                ),
-                if (repos.isNotEmpty)
-                  KomaSecondaryButton(
-                    label: 'Refresh',
-                    leading: KomaIcon(KomaGlyph.refresh, size: 15, color: p.labelPrimary),
-                    onPressed: library.busyMessage == null ? () => controller.refreshCatalog(eco) : null,
+    return GlassEditScope(
+      controller: editController,
+      child: Align(
+        alignment: AlignmentDirectional.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 780),
+          child: ListView(
+            padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 112),
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text('Extensions', style: Theme.of(context).textTheme.headlineMedium),
                   ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            GlassSegmentedControl(
-              useOwnLayer: true,
-              selectedIndex: eco.index,
-              segments: const <GlassSegment>[
-                GlassSegment(label: 'Aidoku'),
-                GlassSegment(label: 'Paperback'),
-                GlassSegment(label: 'Tachiyomi'),
-              ],
-              onSegmentSelected: (int index) {
-                activeEcosystem.value = SourceEcosystem.values[index];
-                editMode.value = false;
-              },
-            ),
-            if (library.errorMessage != null) ...<Widget>[
-              const SizedBox(height: 14),
-              GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
-                color: p.surface,
-                children: <Widget>[
-                  GlassListTile(
-                    leading: KomaIcon(KomaGlyph.warning, size: 18, color: p.warning),
-                    title: Text(library.errorMessage!, style: TextStyle(color: p.labelPrimary, fontSize: 13)),
-                  ),
-                ],
-              ),
-            ],
-            if (updates.isNotEmpty) ...<Widget>[
-              KomaSectionHeader(
-                title: 'Updates',
-                count: updates.length,
-                trailing: KomaTextAction(
-                  label: 'Update all',
-                  onPressed: library.busyMessage == null ? () => controller.updateAll(eco) : null,
-                ),
-              ),
-              GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
-                color: p.surface,
-                children: <Widget>[
-                  for (final item in updates)
-                    GlassListTile(
-                      leading: _ExtensionAvatar(name: item.remote.name, iconUrl: item.remote.iconUrl),
-                      title: Text(
-                        item.remote.name,
-                        style: TextStyle(color: p.labelPrimary, fontWeight: FontWeight.w500),
-                      ),
-                      subtitle: Text(
-                        '${item.installed.version} → ${item.remote.version}',
-                        style: TextStyle(
-                          color: p.labelSecondary,
-                          fontSize: 12,
-                          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      trailing: KomaTextAction(
-                        label: 'Update',
-                        onPressed: library.busyMessage == null
-                            ? () => controller.installOrUpdate(eco, item.remote)
-                            : null,
-                      ),
+                  if (installedList.isNotEmpty) ...<Widget>[
+                    const GlassEditButton(),
+                    const SizedBox(width: 8),
+                  ],
+                  if (repos.isNotEmpty)
+                    GlassIconButton(
+                      useOwnLayer: true,
+                      size: 44,
+                      iconSize: 18,
+                      semanticLabel: 'Refresh catalog',
+                      icon: KomaIcon(KomaGlyph.refresh, size: 17, color: p.labelPrimary),
+                      onPressed: library.busyMessage == null ? () => controller.refreshCatalog(eco) : null,
                     ),
                 ],
               ),
-            ],
-            KomaSectionHeader(
-              title: 'Installed',
-              count: installedList.length,
-              trailing: installedList.isEmpty
-                  ? null
-                  : KomaTextAction(
-                      label: editMode.value ? 'Done' : 'Edit',
-                      onPressed: () => editMode.value = !editMode.value,
-                    ),
-            ),
-            if (installedList.isEmpty)
-              GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
-                color: p.surface,
-                children: <Widget>[
-                  GlassListTile(
-                    title: Text('No extensions installed yet', style: TextStyle(color: p.labelSecondary)),
-                    subtitle: Text(
-                      repos.isEmpty
-                          ? 'Add a repository first to browse and download extensions.'
-                          : 'Install extensions from the catalog below.',
-                      style: TextStyle(color: p.labelTertiary, fontSize: 12),
-                    ),
-                    trailing: repos.isEmpty ? KomaTextAction(label: 'Add Repo', onPressed: onManageRepositories) : null,
-                  ),
+              const SizedBox(height: 16),
+              GlassSegmentedControl(
+                useOwnLayer: true,
+                selectedIndex: eco.index,
+                segments: const <GlassSegment>[
+                  GlassSegment(label: 'Aidoku'),
+                  GlassSegment(label: 'Paperback'),
+                  GlassSegment(label: 'Tachiyomi'),
                 ],
-              )
-            else
-              GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
-                color: p.surface,
-                children: <Widget>[
-                  for (final InstalledExtension ext in installedList)
-                    GlassListTile(
-                      leading: editMode.value
-                          ? IconButton(
-                              tooltip: 'Uninstall ${ext.name}',
-                              onPressed: () => controller.uninstall(eco, ext.id),
-                              icon: Container(
-                                width: 22,
-                                height: 22,
-                                decoration: BoxDecoration(color: p.destructive, shape: BoxShape.circle),
-                                child: Center(
-                                  child: Container(width: 10, height: 2, color: p.accentOnPrimary),
-                                ),
-                              ),
-                            )
-                          : _ExtensionAvatar(name: ext.name, iconUrl: ext.iconUrl),
-                      title: Text(
-                        ext.name,
-                        style: TextStyle(color: p.labelPrimary, fontWeight: FontWeight.w500),
-                      ),
-                      subtitle: Text(
-                        _formatMeta(ext.version, ext.languages, ext.sizeBytes),
-                        style: TextStyle(
-                          color: p.labelSecondary,
-                          fontSize: 12,
-                          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                        ),
-                      ),
-                      trailing: editMode.value
-                          ? KomaTextAction(
-                              label: 'Remove',
-                              destructive: true,
-                              onPressed: () => controller.uninstall(eco, ext.id),
-                            )
-                          : null,
-                    ),
-                ],
+                onSegmentSelected: (int index) {
+                  activeEcosystem.value = SourceEcosystem.values[index];
+                  editController.stopEditing();
+                },
               ),
-            if (repos.isEmpty) ...<Widget>[
-              const SizedBox(height: 24),
-              KomaEmptyState(
-                glyph: KomaGlyph.repositories,
-                title: 'No Repositories Configured',
-                subtitle: 'Add a third-party extension repository to download and keep extensions up to date.',
-                primaryLabel: 'Open Repositories',
-                onPrimary: onManageRepositories,
-              ),
-            ] else ...<Widget>[
-              KomaSectionHeader(title: 'Available', count: available.length),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 10),
-                child: GlassTextField(
-                  useOwnLayer: true,
-                  controller: searchController,
-                  placeholder: 'Filter extensions by name or language',
-                  prefixIcon: KomaIcon(KomaGlyph.search, size: 16, color: p.labelTertiary),
-                  onChanged: (String value) => query.value = value,
-                ),
-              ),
-              if (available.isEmpty)
+              if (library.errorMessage != null) ...<Widget>[
+                const SizedBox(height: 14),
                 GlassGroupedSection(
                   surfaceStyle: GlassSurfaceStyle.solid,
                   shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     GlassListTile(
-                      title: Text(
-                        library.catalogFor(eco).isEmpty
-                            ? 'Tap Refresh to fetch extensions from your repositories.'
-                            : 'No matching extensions found.',
-                        style: TextStyle(color: p.labelSecondary),
+                      leading: KomaIcon(KomaGlyph.warning, size: 18, color: p.warning),
+                      title: Text(library.errorMessage!, style: TextStyle(color: p.labelPrimary, fontSize: 13)),
+                    ),
+                  ],
+                ),
+              ],
+              if (updates.isNotEmpty) ...<Widget>[
+                KomaSectionHeader(
+                  title: 'Updates',
+                  count: updates.length,
+                  trailing: KomaTextAction(
+                    label: 'Update all',
+                    onPressed: library.busyMessage == null ? () => controller.updateAll(eco) : null,
+                  ),
+                ),
+                GlassGroupedSection(
+                  surfaceStyle: GlassSurfaceStyle.solid,
+                  shape: komaSectionShape,
+                  color: p.surface,
+                  children: <Widget>[
+                    for (final item in updates)
+                      GlassListTile(
+                        leading: _ExtensionAvatar(name: item.remote.name, iconUrl: item.remote.iconUrl),
+                        title: Text(
+                          item.remote.name,
+                          style: TextStyle(color: p.labelPrimary, fontWeight: FontWeight.w500),
+                        ),
+                        subtitle: Text(
+                          '${item.installed.version} → ${item.remote.version}',
+                          style: TextStyle(
+                            color: p.labelSecondary,
+                            fontSize: 12,
+                            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                          ),
+                        ),
+                        trailing: KomaTextAction(
+                          label: 'Update',
+                          onPressed: library.busyMessage == null
+                              ? () => controller.installOrUpdate(eco, item.remote)
+                              : null,
+                        ),
                       ),
+                  ],
+                ),
+              ],
+              KomaSectionHeader(title: 'Installed', count: installedList.length),
+              if (installedList.isEmpty)
+                GlassGroupedSection(
+                  surfaceStyle: GlassSurfaceStyle.solid,
+                  shape: komaSectionShape,
+                  color: p.surface,
+                  children: <Widget>[
+                    GlassListTile(
+                      title: Text('No extensions installed yet', style: TextStyle(color: p.labelSecondary)),
+                      subtitle: Text(
+                        repos.isEmpty
+                            ? 'Add a repository first to browse and download extensions.'
+                            : 'Install extensions from the catalog below.',
+                        style: TextStyle(color: p.labelTertiary, fontSize: 12),
+                      ),
+                      trailing: repos.isEmpty
+                          ? KomaTextAction(label: 'Add Repo', onPressed: onManageRepositories)
+                          : null,
                     ),
                   ],
                 )
@@ -256,26 +179,92 @@ final class ExtensionsView extends HookConsumerWidget {
                   shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
-                    for (final UnisourceCatalogEntry entry in available.take(80))
+                    for (final InstalledExtension ext in installedList)
                       GlassListTile(
-                        leading: _ExtensionAvatar(name: entry.name, iconUrl: entry.iconUrl),
+                        key: ValueKey<String>('installed_${eco.name}_${ext.id}'),
+                        leading: _ExtensionAvatar(name: ext.name, iconUrl: ext.iconUrl),
                         title: Text(
-                          entry.name,
+                          ext.name,
                           style: TextStyle(color: p.labelPrimary, fontWeight: FontWeight.w500),
                         ),
                         subtitle: Text(
-                          _formatMeta(entry.version, entry.languages, null),
-                          style: TextStyle(color: p.labelSecondary, fontSize: 12),
+                          _formatMeta(ext.version, ext.languages, ext.sizeBytes),
+                          style: TextStyle(
+                            color: p.labelSecondary,
+                            fontSize: 12,
+                            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                          ),
                         ),
-                        trailing: KomaTextAction(
-                          label: 'Install',
-                          onPressed: library.busyMessage == null ? () => controller.installOrUpdate(eco, entry) : null,
-                        ),
+                        canDelete: true,
+                        onDelete: () => controller.uninstall(eco, ext.id),
                       ),
                   ],
                 ),
+              if (repos.isEmpty) ...<Widget>[
+                const SizedBox(height: 24),
+                KomaEmptyState(
+                  glyph: KomaGlyph.repositories,
+                  title: 'No Repositories Configured',
+                  subtitle: 'Add a third-party extension repository to download and keep extensions up to date.',
+                  primaryLabel: 'Open Repositories',
+                  onPrimary: onManageRepositories,
+                ),
+              ] else ...<Widget>[
+                KomaSectionHeader(title: 'Available', count: available.length),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(bottom: 10),
+                  child: GlassSearchBar(
+                    useOwnLayer: true,
+                    controller: searchController,
+                    placeholder: 'Filter extensions by name or language',
+                    onChanged: (String value) => query.value = value,
+                  ),
+                ),
+                if (available.isEmpty)
+                  GlassGroupedSection(
+                    surfaceStyle: GlassSurfaceStyle.solid,
+                    shape: komaSectionShape,
+                    color: p.surface,
+                    children: <Widget>[
+                      GlassListTile(
+                        title: Text(
+                          library.catalogFor(eco).isEmpty
+                              ? 'Tap Refresh to fetch extensions from your repositories.'
+                              : 'No matching extensions found.',
+                          style: TextStyle(color: p.labelSecondary),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  GlassGroupedSection(
+                    surfaceStyle: GlassSurfaceStyle.solid,
+                    shape: komaSectionShape,
+                    color: p.surface,
+                    children: <Widget>[
+                      for (final UnisourceCatalogEntry entry in available.take(80))
+                        GlassListTile(
+                          leading: _ExtensionAvatar(name: entry.name, iconUrl: entry.iconUrl),
+                          title: Text(
+                            entry.name,
+                            style: TextStyle(color: p.labelPrimary, fontWeight: FontWeight.w500),
+                          ),
+                          subtitle: Text(
+                            _formatMeta(entry.version, entry.languages, null),
+                            style: TextStyle(color: p.labelSecondary, fontSize: 12),
+                          ),
+                          trailing: KomaTextAction(
+                            label: 'Install',
+                            onPressed: library.busyMessage == null
+                                ? () => controller.installOrUpdate(eco, entry)
+                                : null,
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

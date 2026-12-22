@@ -7,11 +7,11 @@ import 'package:komaport/features/migration/migration_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Per-migration extension selection:
-/// - `Missing from backup` section (if any backup sources exist in catalog but
-///   aren't installed yet) with 1-tap `Install` / `Install all`.
-/// - `Installed (N)` section using pure native trailing [KomaCheckmark]s
-///   (no boxes, no `Select`/`Selected` pills).
+/// Per-migration extension selection using native Apple Liquid Glass widgets:
+/// - [GlassIconButton] back button
+/// - `Missing from backup` section with 1-tap `Install` / `Install all`
+/// - `Installed (N)` section with pure native trailing [KomaCheckmark]s and
+///   `semanticsChecked` accessibility state (no boxes, no `Select`/`Selected` pills)
 final class MigrationExtensionsView extends ConsumerWidget {
   const MigrationExtensionsView({super.key});
 
@@ -32,22 +32,16 @@ final class MigrationExtensionsView extends ConsumerWidget {
       for (final UnisourceCatalogEntry e in migration.availableCatalog) e.id: e,
     };
 
-    // Catalog entries matching backup sources that aren't installed yet.
     final List<UnisourceCatalogEntry> missingFromBackup = migration.availableCatalog
         .where((UnisourceCatalogEntry e) => !installed.containsKey(e.id))
-        .where(
-          (UnisourceCatalogEntry e) => backupSourceIds.any((String sid) => entryHostsSource(e, sid)),
-        )
+        .where((UnisourceCatalogEntry e) => backupSourceIds.any((String sid) => entryHostsSource(e, sid)))
         .toList();
 
-    // Installed entries available in this run's catalog.
     final installedEntries = <UnisourceCatalogEntry>[
       for (final InstalledExtension rec in installed.values)
         if (catalogById.containsKey(rec.id)) catalogById[rec.id]!,
     ]..sort((UnisourceCatalogEntry a, UnisourceCatalogEntry b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
-    // Fallback when user has repositories configured but hasn't installed any yet:
-    // show catalog entries directly as installable so the user is never stuck.
     final List<UnisourceCatalogEntry> selectedEntries = installedEntries
         .where((UnisourceCatalogEntry e) => selectedIds.contains(e.id))
         .toList();
@@ -57,16 +51,19 @@ final class MigrationExtensionsView extends ConsumerWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 780),
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 96),
+          padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 0, 112),
           children: <Widget>[
             Row(
               children: <Widget>[
-                IconButton(
-                  tooltip: 'Back',
+                GlassIconButton(
+                  useOwnLayer: true,
+                  size: 40,
+                  iconSize: 17,
+                  semanticLabel: 'Back',
+                  icon: KomaIcon(KomaGlyph.chevronLeft, size: 17, color: p.labelPrimary),
                   onPressed: migrationController.cancelActiveStage,
-                  icon: KomaIcon(KomaGlyph.chevronLeft, size: 18, color: p.labelPrimary),
                 ),
-                const SizedBox(width: 4),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text('Choose Extensions', style: Theme.of(context).textTheme.headlineMedium),
                 ),
@@ -148,6 +145,7 @@ final class MigrationExtensionsView extends ConsumerWidget {
                 children: <Widget>[
                   for (final UnisourceCatalogEntry entry in installedEntries)
                     GlassListTile(
+                      semanticsChecked: selectedIds.contains(entry.id),
                       onTap: () => extensionsController.toggleSelectedForMigration(eco, entry.id),
                       title: Text(
                         entry.name,

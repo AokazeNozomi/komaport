@@ -1,9 +1,12 @@
 // ignore: deprecated_member_use
+import 'package:flutter/cupertino.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 /// Monochrome Liquid Glass color tokens and typography conventions for KomaPort,
-/// styled after LockBox's monochrome crystal chrome where content (manga covers
-/// and source icons) provides the primary color on screen.
+/// aligned with Apple iOS 26 Liquid Glass guidelines where content (manga
+/// covers and extension icons) provides the primary color on screen.
 @immutable
 final class KomaPalette extends ThemeExtension<KomaPalette> {
   const KomaPalette({
@@ -178,12 +181,53 @@ final class KomaPalette extends ThemeExtension<KomaPalette> {
   }
 }
 
-/// Builds KomaPort's light and dark [ThemeData] using native platform typography
-/// and Monochrome Liquid Glass tokens.
+/// Builds KomaPort's light and dark themes + simulator-calibrated Apple iOS 26
+/// [GlassThemeData] and [CupertinoThemeData].
 abstract final class KomaPortTheme {
   static ThemeData dark() => _build(KomaPalette.dark());
 
   static ThemeData light() => _build(KomaPalette.light());
+
+  static GlassThemeData glassThemeData({Brightness? brightness}) => GlassThemeData.ios26(brightness: brightness);
+
+  static CupertinoThemeData cupertinoTheme(Brightness brightness) {
+    final p = brightness == Brightness.dark ? KomaPalette.dark() : KomaPalette.light();
+    return CupertinoThemeData(
+      brightness: brightness,
+      primaryColor: p.accent,
+      primaryContrastingColor: p.accentOnPrimary,
+      scaffoldBackgroundColor: p.backdropMid,
+      barBackgroundColor: p.sidebarTint,
+      textTheme: CupertinoTextThemeData(
+        primaryColor: p.accent,
+        textStyle: TextStyle(
+          fontSize: 15,
+          color: p.labelPrimary,
+          letterSpacing: -0.15,
+          decoration: TextDecoration.none,
+        ),
+        navTitleTextStyle: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+          color: p.labelPrimary,
+          decoration: TextDecoration.none,
+        ),
+        navLargeTitleTextStyle: TextStyle(
+          fontSize: 28,
+          fontWeight: FontWeight.w700,
+          letterSpacing: -0.65,
+          color: p.labelPrimary,
+          decoration: TextDecoration.none,
+        ),
+        actionTextStyle: TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+          color: p.accent,
+          decoration: TextDecoration.none,
+        ),
+      ),
+    );
+  }
 
   static ThemeData _build(KomaPalette p) {
     final colorScheme = ColorScheme(
@@ -269,6 +313,7 @@ abstract final class KomaPortTheme {
       scaffoldBackgroundColor: p.backdropMid,
       dividerColor: p.hairline,
       textTheme: textTheme,
+      cupertinoOverrideTheme: cupertinoTheme(p.brightness),
       iconTheme: IconThemeData(color: p.labelPrimary, size: 18),
       splashFactory: NoSplash.splashFactory,
       highlightColor: p.surfaceHover,

@@ -1,13 +1,11 @@
 // ignore: deprecated_member_use
-import 'package:flutter/cupertino.dart';
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:komaport_ui/src/components/koma_primary_button.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-/// Non-blocking floating Liquid Glass status capsule anchored above the bottom
-/// edge during live catalog fetches, searches, and backup builds.
+/// Non-blocking floating Apple Liquid Glass status capsule using native
+/// [GlassContainer] and [GlassProgressIndicator.circular].
 final class KomaFloatingProgressPill extends StatelessWidget {
   const KomaFloatingProgressPill({
     required this.message,
@@ -31,27 +29,16 @@ final class KomaFloatingProgressPill extends StatelessWidget {
       useOwnLayer: true,
       shape: const LiquidRoundedSuperellipse(borderRadius: 24),
       padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 10),
-      settings: LiquidGlassSettings(
-        thickness: 18,
-        blur: 14,
-        glassColor: p.sidebarTint,
-        lightIntensity: p.isDark ? 0.5 : 0.8,
-      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 440),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            SizedBox.square(
-              dimension: 16,
-              child: clamped == null
-                  ? CupertinoActivityIndicator(radius: 8, color: p.labelPrimary)
-                  : CircularProgressIndicator(
-                      value: clamped,
-                      strokeWidth: 2,
-                      color: p.accent,
-                      backgroundColor: p.hairline,
-                    ),
+            GlassProgressIndicator.circular(
+              value: clamped,
+              size: 18,
+              strokeWidth: 2.2,
+              color: clamped == null ? p.labelPrimary : p.accent,
             ),
             const SizedBox(width: 12),
             Flexible(
@@ -68,7 +55,7 @@ final class KomaFloatingProgressPill extends StatelessWidget {
               ),
             ),
             if (onCancel != null) ...<Widget>[
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               KomaTextAction(label: 'Cancel', onPressed: onCancel, muted: true),
             ],
           ],

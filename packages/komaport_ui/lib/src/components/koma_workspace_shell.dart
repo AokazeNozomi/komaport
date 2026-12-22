@@ -1,4 +1,6 @@
 // ignore: deprecated_member_use
+import 'package:flutter/cupertino.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:komaport_ui/src/components/koma_backdrop.dart';
 import 'package:komaport_ui/src/icons/koma_icon.dart';
@@ -24,15 +26,20 @@ final class KomaDestination {
   final bool badgeDot;
 }
 
-/// Adaptive Monochrome Liquid Glass workspace shell modeled directly on
-/// LockBox's `WorkspaceView` and `VaultSidebar`:
-/// - `width >= 840pt`: Collapsible floating `28pt`-superellipse smoked-crystal
-///   sidebar (`248pt` wide, inset `14pt`) with top-left combined
-///   `[sidebar | gear]` `40pt` glass capsule pill, optional top-right `+`
-///   action, bold `25pt` `KomaPort` title, and monochrome `44pt` capsule
-///   destination rows with tabular counts and zero footer clutter.
-/// - `width < 840pt`: Clean compact header with settings button and a floating
-///   bottom Liquid Glass capsule dock.
+/// Adaptive Apple Liquid Glass workspace shell built directly on
+/// `liquid_glass_widgets` (`GlassScaffold`, `GlassAppBar`, `GlassTabBar.bottom`,
+/// `GlassButtonGroup.icons`, `GlassIconButton`, `GlassContainer`) with strict
+/// adherence to Apple iOS 26 / macOS 26 Liquid Glass guidelines:
+/// - Zero glass-on-glass stacking (solid controls inside the floating glass
+///   sidebar; true refractive glass controls floating over the content canvas).
+/// - `width >= 840pt`: Collapsible floating `28pt`-superellipse Liquid Glass
+///   sidebar (`248pt` wide, inset `14pt`) with top-left `[sidebar | gear]`
+///   controls, optional `+` open button, bold `25pt` title, and monochrome
+///   `44pt` capsule destination rows. When collapsed, a refractive
+///   [GlassButtonGroup.icons] floats at top-start.
+/// - `width < 840pt`: [GlassScaffold] with [GlassAppBar], trailing
+///   [GlassButtonGroup.icons], soft iOS 26 scroll edge fade, and a genuine
+///   [GlassTabBar.bottom] with interactive jelly lens indicator.
 final class KomaWorkspaceShell extends StatefulWidget {
   const KomaWorkspaceShell({
     required this.title,
@@ -68,26 +75,57 @@ final class _KomaWorkspaceShellState extends State<KomaWorkspaceShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: KomaBackdrop(
-        child: LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            final bool isDesktop = constraints.maxWidth >= KomaWorkspaceShell.desktopBreakpoint;
-            return isDesktop ? _buildDesktop(context) : _buildCompact(context);
-          },
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final bool isDesktop = constraints.maxWidth >= KomaWorkspaceShell.desktopBreakpoint;
+        return isDesktop ? _buildDesktop(context) : _buildCompact(context);
+      },
     );
   }
 
   Widget _buildDesktop(BuildContext context) {
     final KomaPalette p = KomaPalette.of(context);
-
-    return SafeArea(
-      bottom: false,
-      child: Stack(
-        children: <Widget>[
-          Row(
+    return GlassScaffold(
+      background: const KomaBackdrop(child: SizedBox.expand()),
+      edgeFade: false,
+      bodyOverlays: <Widget>[
+        if (!_sidebarOpen)
+          PositionedDirectional(
+            top: 18,
+            start: 18,
+            child: GlassButtonGroup.icons(
+              useOwnLayer: true,
+              showDividers: true,
+              borderRadius: 22,
+              iconSize: 17,
+              itemPadding: const EdgeInsetsDirectional.all(10),
+              items: <GlassButtonGroupItem>[
+                GlassButtonGroupItem(
+                  icon: KomaIcon(KomaGlyph.sidebarLeft, size: 17, color: p.labelPrimary),
+                  label: 'Toggle sidebar',
+                  onTap: () => setState(() => _sidebarOpen = true),
+                ),
+                GlassButtonGroupItem(
+                  icon: KomaIcon(KomaGlyph.gear, size: 17, color: p.labelPrimary),
+                  label: 'Settings',
+                  onTap: widget.onSettingsPressed,
+                ),
+              ],
+            ),
+          ),
+        if (widget.floatingBottomOverlay != null)
+          PositionedDirectional(
+            start: _sidebarOpen ? 276 : 0,
+            end: 0,
+            bottom: 20,
+            child: Center(child: widget.floatingBottomOverlay),
+          ),
+      ],
+      body: Material(
+        type: MaterialType.transparency,
+        child: SafeArea(
+          bottom: false,
+          child: Row(
             children: <Widget>[
               AnimatedContainer(
                 duration: const Duration(milliseconds: 240),
@@ -117,101 +155,124 @@ final class _KomaWorkspaceShellState extends State<KomaWorkspaceShell> {
               ),
             ],
           ),
-          if (!_sidebarOpen)
-            PositionedDirectional(
-              top: 18,
-              start: 18,
-              child: _KomaTopUtilityPill(
-                palette: p,
-                onToggleSidebar: () => setState(() => _sidebarOpen = true),
-                onSettingsPressed: widget.onSettingsPressed,
-              ),
-            ),
-          if (widget.floatingBottomOverlay != null)
-            PositionedDirectional(
-              start: _sidebarOpen ? 276 : 0,
-              end: 0,
-              bottom: 20,
-              child: Center(child: widget.floatingBottomOverlay),
-            ),
-        ],
+        ),
       ),
     );
   }
 
   Widget _buildCompact(BuildContext context) {
     final KomaPalette p = KomaPalette.of(context);
-    return SafeArea(
-      bottom: false,
-      child: Stack(
-        children: <Widget>[
-          Column(
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(18, 10, 14, 6),
-                child: Row(
-                  children: <Widget>[
-                    Text(
-                      widget.title,
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.45,
-                        color: p.labelPrimary,
-                      ),
-                    ),
-                    const Spacer(),
-                    if (widget.onQuickActionPressed != null) ...<Widget>[
-                      _KomaCircleIconButton(
-                        glyph: KomaGlyph.plus,
-                        tooltip: widget.quickActionTooltip ?? 'Open backup',
-                        onPressed: widget.onQuickActionPressed!,
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                    _KomaCircleIconButton(
-                      glyph: KomaGlyph.gear,
-                      tooltip: 'Settings',
-                      onPressed: widget.onSettingsPressed,
-                    ),
-                  ],
+    return GlassScaffold(
+      background: const KomaBackdrop(child: SizedBox.expand()),
+      appBar: GlassAppBar(
+        surfaceStyle: GlassAppBarSurfaceStyle.transparent,
+        centerTitle: false,
+        title: Text(
+          widget.title,
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.45,
+            color: p.labelPrimary,
+          ),
+        ),
+        actions: <Widget>[
+          GlassButtonGroup.icons(
+            useOwnLayer: true,
+            showDividers: true,
+            borderRadius: 20,
+            iconSize: 17,
+            itemPadding: const EdgeInsetsDirectional.all(9),
+            items: <GlassButtonGroupItem>[
+              if (widget.onQuickActionPressed != null)
+                GlassButtonGroupItem(
+                  icon: KomaIcon(KomaGlyph.plus, size: 17, color: p.labelPrimary),
+                  label: widget.quickActionTooltip ?? 'Open backup',
+                  onTap: widget.onQuickActionPressed,
                 ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 88),
-                  child: widget.body,
-                ),
+              GlassButtonGroupItem(
+                icon: KomaIcon(KomaGlyph.gear, size: 17, color: p.labelPrimary),
+                label: 'Settings',
+                onTap: widget.onSettingsPressed,
               ),
             ],
           ),
-          if (widget.floatingBottomOverlay != null)
-            PositionedDirectional(
-              start: 16,
-              end: 16,
-              bottom: 84,
-              child: Center(child: widget.floatingBottomOverlay),
+        ],
+      ),
+      bottomBar: GlassTabBar.bottom(
+        selectedIndex: widget.selectedIndex,
+        onTabSelected: widget.onDestinationSelected,
+        selectedIconColor: p.labelPrimary,
+        unselectedIconColor: p.labelSecondary,
+        selectedLabelColor: p.labelPrimary,
+        unselectedLabelColor: p.labelSecondary,
+        selectedLabelStyle: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: p.labelPrimary,
+          decoration: TextDecoration.none,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
+          color: p.labelSecondary,
+          decoration: TextDecoration.none,
+        ),
+        tabs: <GlassTab>[
+          for (final KomaDestination dest in widget.destinations)
+            GlassTab(
+              label: dest.label,
+              icon: _KomaTabGlyph(glyph: dest.glyph, badgeDot: dest.badgeDot),
             ),
+        ],
+      ),
+      bodyOverlays: <Widget>[
+        if (widget.floatingBottomOverlay != null)
           PositionedDirectional(
             start: 16,
             end: 16,
-            bottom: 0,
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(bottom: 14),
-                child: Center(
-                  child: _KomaCompactDock(
-                    destinations: widget.destinations,
-                    selectedIndex: widget.selectedIndex,
-                    onDestinationSelected: widget.onDestinationSelected,
-                  ),
-                ),
-              ),
+            bottom: 92,
+            child: Center(child: widget.floatingBottomOverlay),
+          ),
+      ],
+      body: Material(
+        type: MaterialType.transparency,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 54, 14, 0),
+            child: widget.body,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+final class _KomaTabGlyph extends StatelessWidget {
+  const _KomaTabGlyph({required this.glyph, required this.badgeDot});
+
+  final KomaGlyph glyph;
+  final bool badgeDot;
+
+  @override
+  Widget build(BuildContext context) {
+    final KomaPalette p = KomaPalette.of(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        KomaIcon(glyph, size: 19),
+        if (badgeDot)
+          PositionedDirectional(
+            top: -2,
+            end: -4,
+            child: Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -240,33 +301,34 @@ final class _KomaFloatingSidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final KomaPalette p = KomaPalette.of(context);
+    // Strict Apple Liquid Glass HIG: the sidebar itself is the single floating
+    // refractive platter (`GlassContainer`), so controls inside it use solid
+    // monochrome fills rather than nested refractive glass layers.
     return GlassContainer(
       useOwnLayer: true,
       width: 248,
       shape: const LiquidRoundedSuperellipse(borderRadius: 28),
       padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 16),
-      settings: LiquidGlassSettings(
-        thickness: 24,
-        blur: 16,
-        glassColor: p.sidebarTint,
-        lightIntensity: p.isDark ? 0.45 : 0.85,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
             children: <Widget>[
-              _KomaTopUtilityPill(
+              _SidebarUtilityPill(
                 palette: p,
                 onToggleSidebar: onToggleSidebar,
                 onSettingsPressed: onSettingsPressed,
               ),
               const Spacer(),
               if (onQuickActionPressed != null)
-                _KomaCircleIconButton(
-                  glyph: KomaGlyph.plus,
-                  tooltip: quickActionTooltip ?? 'Open backup',
-                  onPressed: onQuickActionPressed!,
+                GlassIconButton(
+                  surfaceStyle: GlassSurfaceStyle.solid,
+                  color: p.sidebarSelection,
+                  size: 38,
+                  iconSize: 17,
+                  semanticLabel: quickActionTooltip ?? 'Open backup',
+                  icon: KomaIcon(KomaGlyph.plus, size: 17, color: p.labelPrimary),
+                  onPressed: onQuickActionPressed,
                 ),
             ],
           ),
@@ -299,8 +361,10 @@ final class _KomaFloatingSidebar extends StatelessWidget {
   }
 }
 
-final class _KomaTopUtilityPill extends StatelessWidget {
-  const _KomaTopUtilityPill({
+/// Non-refractive monochrome pill inside the floating glass sidebar (avoids
+/// glass-on-glass stacking per Apple HIG).
+final class _SidebarUtilityPill extends StatelessWidget {
+  const _SidebarUtilityPill({
     required this.palette,
     required this.onToggleSidebar,
     required this.onSettingsPressed,
@@ -313,10 +377,10 @@ final class _KomaTopUtilityPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 40,
+      height: 38,
       decoration: BoxDecoration(
         color: palette.sidebarSelection,
-        borderRadius: BorderRadiusDirectional.circular(20),
+        borderRadius: BorderRadiusDirectional.circular(19),
         border: komaBorder(palette.hairline),
       ),
       child: Row(
@@ -324,68 +388,24 @@ final class _KomaTopUtilityPill extends StatelessWidget {
         children: <Widget>[
           Tooltip(
             message: 'Toggle sidebar',
-            child: InkWell(
-              borderRadius: const BorderRadiusDirectional.horizontal(start: Radius.circular(20)).resolve(
-                Directionality.of(context),
-              ),
-              onTap: onToggleSidebar,
-              child: SizedBox(
-                width: 40,
-                height: 40,
-                child: Center(child: KomaIcon(KomaGlyph.sidebarLeft, size: 17, color: palette.labelPrimary)),
-              ),
+            child: CupertinoButton(
+              padding: EdgeInsetsDirectional.zero,
+              minimumSize: const Size(38, 38),
+              onPressed: onToggleSidebar,
+              child: KomaIcon(KomaGlyph.sidebarLeft, size: 17, color: palette.labelPrimary),
             ),
           ),
-          Container(width: 0.75, height: 18, color: palette.hairline),
+          Container(width: 0.75, height: 16, color: palette.hairline),
           Tooltip(
             message: 'Settings',
-            child: InkWell(
-              borderRadius: const BorderRadiusDirectional.horizontal(end: Radius.circular(20)).resolve(
-                Directionality.of(context),
-              ),
-              onTap: onSettingsPressed,
-              child: SizedBox(
-                width: 40,
-                height: 40,
-                child: Center(child: KomaIcon(KomaGlyph.gear, size: 17, color: palette.labelPrimary)),
-              ),
+            child: CupertinoButton(
+              padding: EdgeInsetsDirectional.zero,
+              minimumSize: const Size(38, 38),
+              onPressed: onSettingsPressed,
+              child: KomaIcon(KomaGlyph.gear, size: 17, color: palette.labelPrimary),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-final class _KomaCircleIconButton extends StatelessWidget {
-  const _KomaCircleIconButton({
-    required this.glyph,
-    required this.tooltip,
-    required this.onPressed,
-  });
-
-  final KomaGlyph glyph;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final KomaPalette p = KomaPalette.of(context);
-    return Tooltip(
-      message: tooltip,
-      child: InkWell(
-        borderRadius: BorderRadiusDirectional.circular(20).resolve(Directionality.of(context)),
-        onTap: onPressed,
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: p.sidebarSelection,
-            shape: BoxShape.circle,
-            border: komaBorder(p.hairline),
-          ),
-          child: Center(child: KomaIcon(glyph, size: 17, color: p.labelPrimary)),
-        ),
       ),
     );
   }
@@ -405,167 +425,58 @@ final class _KomaSidebarRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final KomaPalette p = KomaPalette.of(context);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadiusDirectional.circular(22).resolve(Directionality.of(context)),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOutCubic,
-          height: 44,
-          padding: const EdgeInsetsDirectional.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            color: selected ? p.sidebarSelection : Colors.transparent,
-            borderRadius: BorderRadiusDirectional.circular(22),
-          ),
-          child: Row(
-            children: <Widget>[
-              KomaIcon(
-                destination.glyph,
-                size: 18,
-                color: selected ? p.labelPrimary : p.labelSecondary,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  destination.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                    letterSpacing: -0.15,
-                    color: selected ? p.labelPrimary : p.labelSecondary,
-                  ),
-                ),
-              ),
-              if (destination.badgeDot)
-                Container(
-                  width: 7,
-                  height: 7,
-                  margin: const EdgeInsetsDirectional.only(end: 6),
-                  decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
-                ),
-              if (destination.count != null)
-                Text(
-                  '${destination.count}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: p.labelTertiary,
-                    fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                  ),
-                ),
-            ],
-          ),
+    return CupertinoButton(
+      padding: EdgeInsetsDirectional.zero,
+      minimumSize: const Size(0, 44),
+      onPressed: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+        height: 44,
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          color: selected ? p.sidebarSelection : Colors.transparent,
+          borderRadius: BorderRadiusDirectional.circular(22),
         ),
-      ),
-    );
-  }
-}
-
-final class _KomaCompactDock extends StatelessWidget {
-  const _KomaCompactDock({
-    required this.destinations,
-    required this.selectedIndex,
-    required this.onDestinationSelected,
-  });
-
-  final List<KomaDestination> destinations;
-  final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final KomaPalette p = KomaPalette.of(context);
-    return GlassContainer(
-      useOwnLayer: true,
-      height: 58,
-      shape: const LiquidRoundedSuperellipse(borderRadius: 29),
-      padding: const EdgeInsetsDirectional.symmetric(horizontal: 6, vertical: 5),
-      settings: LiquidGlassSettings(
-        thickness: 22,
-        blur: 16,
-        glassColor: p.sidebarTint,
-        lightIntensity: p.isDark ? 0.5 : 0.85,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          for (final (int i, KomaDestination dest) in destinations.indexed)
-            _KomaDockItem(
-              destination: dest,
-              selected: i == selectedIndex,
-              onTap: () => onDestinationSelected(i),
+        child: Row(
+          children: <Widget>[
+            KomaIcon(
+              destination.glyph,
+              size: 18,
+              color: selected ? p.labelPrimary : p.labelSecondary,
             ),
-        ],
-      ),
-    );
-  }
-}
-
-final class _KomaDockItem extends StatelessWidget {
-  const _KomaDockItem({
-    required this.destination,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final KomaDestination destination;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final KomaPalette p = KomaPalette.of(context);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadiusDirectional.circular(24).resolve(Directionality.of(context)),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 6),
-          decoration: BoxDecoration(
-            color: selected ? p.sidebarSelection : Colors.transparent,
-            borderRadius: BorderRadiusDirectional.circular(24),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Stack(
-                clipBehavior: Clip.none,
-                children: <Widget>[
-                  KomaIcon(
-                    destination.glyph,
-                    size: 18,
-                    color: selected ? p.labelPrimary : p.labelSecondary,
-                  ),
-                  if (destination.badgeDot)
-                    PositionedDirectional(
-                      top: -2,
-                      end: -4,
-                      child: Container(
-                        width: 6,
-                        height: 6,
-                        decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 3),
-              Text(
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
                 destination.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 15,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  letterSpacing: -0.15,
                   color: selected ? p.labelPrimary : p.labelSecondary,
                 ),
               ),
-            ],
-          ),
+            ),
+            if (destination.badgeDot)
+              Container(
+                width: 7,
+                height: 7,
+                margin: const EdgeInsetsDirectional.only(end: 6),
+                decoration: BoxDecoration(color: p.accent, shape: BoxShape.circle),
+              ),
+            if (destination.count != null)
+              Text(
+                '${destination.count}',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: p.labelTertiary,
+                  fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                ),
+              ),
+          ],
         ),
       ),
     );

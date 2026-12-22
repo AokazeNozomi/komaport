@@ -5,10 +5,10 @@ import 'package:komaport_ui/src/icons/koma_icon.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-/// Centered smoked-crystal empty/welcome state modeled after LockBox's
-/// `FirstRunWelcomeView`: `88pt` circular glass emblem, bold `22pt` title,
-/// concise secondary copy, sapphire prominent pill CTA, and optional
-/// borderless link.
+/// Centered smoked-crystal empty/welcome state: `88pt` Apple Liquid Glass
+/// circular emblem inheriting [GlassTheme], bold `22pt` title, concise
+/// secondary copy, sapphire prominent [KomaPrimaryButton], and optional
+/// borderless [KomaTextAction].
 final class KomaEmptyState extends StatelessWidget {
   const KomaEmptyState({
     required this.glyph,
@@ -47,12 +47,6 @@ final class KomaEmptyState extends StatelessWidget {
                 width: 88,
                 height: 88,
                 shape: const LiquidOval(),
-                settings: LiquidGlassSettings(
-                  thickness: 22,
-                  blur: 14,
-                  glassColor: p.sidebarTint,
-                  lightIntensity: p.isDark ? 0.55 : 0.85,
-                ),
                 child: Center(
                   child: KomaIcon(
                     glyph,

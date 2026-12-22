@@ -5,8 +5,8 @@ import 'package:komaport/features/migration/migration_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Modal sheet for searching across active destination extensions to override
-/// or skip an individual title's match.
+/// Apple Liquid Glass modal sheet presented via [GlassModalSheet.show] for
+/// searching destination extensions to override or skip an individual title.
 final class MatchOverrideSheet extends HookWidget {
   const MatchOverrideSheet({
     required this.item,
@@ -29,22 +29,16 @@ final class MatchOverrideSheet extends HookWidget {
     required VoidCallback onSkip,
   }) {
     final KomaPalette p = KomaPalette.of(context);
-    return showDialog<void>(
+    return GlassModalSheet.show<void>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: p.isDark ? 0.56 : 0.28),
-      builder: (BuildContext context) => Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640),
-          child: Padding(
-            padding: const EdgeInsetsDirectional.all(20),
-            child: MatchOverrideSheet(
-              item: item,
-              onSearch: onSearch,
-              onPicked: onPicked,
-              onSkip: onSkip,
-            ),
-          ),
-        ),
+      halfSize: 0.72,
+      expandedColor: p.backdropMid,
+      expandedDarkColor: p.backdropMid,
+      builder: (BuildContext context) => MatchOverrideSheet(
+        item: item,
+        onSearch: onSearch,
+        onPicked: onPicked,
+        onSkip: onSkip,
       ),
     );
   }
@@ -66,19 +60,15 @@ final class MatchOverrideSheet extends HookWidget {
     }
 
     return Material(
-      color: Colors.transparent,
-      child: ClipRRect(
-        borderRadius: BorderRadiusDirectional.circular(28),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: p.backdropMid,
-            borderRadius: BorderRadiusDirectional.circular(28),
-            border: komaBorder(p.hairline, width: 1),
-          ),
+      type: MaterialType.transparency,
+      child: Align(
+        alignment: AlignmentDirectional.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 580),
           child: Column(
             children: <Widget>[
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 12, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 16, 10),
                 child: Row(
                   children: <Widget>[
                     Expanded(
@@ -97,10 +87,15 @@ final class MatchOverrideSheet extends HookWidget {
                         Navigator.of(context).pop();
                       },
                     ),
-                    IconButton(
-                      tooltip: 'Close',
+                    const SizedBox(width: 4),
+                    GlassIconButton(
+                      surfaceStyle: GlassSurfaceStyle.solid,
+                      color: p.sidebarSelection,
+                      size: 36,
+                      iconSize: 16,
+                      semanticLabel: 'Close',
+                      icon: KomaIcon(KomaGlyph.close, size: 16, color: p.labelPrimary),
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: KomaIcon(KomaGlyph.close, size: 17, color: p.labelSecondary),
                     ),
                   ],
                 ),
@@ -110,11 +105,10 @@ final class MatchOverrideSheet extends HookWidget {
                 child: Row(
                   children: <Widget>[
                     Expanded(
-                      child: GlassTextField(
+                      child: GlassSearchBar(
                         useOwnLayer: true,
                         controller: queryController,
                         placeholder: 'Search destination extensions',
-                        prefixIcon: KomaIcon(KomaGlyph.search, size: 16, color: p.labelTertiary),
                         onSubmitted: (_) => runSearch(),
                       ),
                     ),
@@ -135,7 +129,7 @@ final class MatchOverrideSheet extends HookWidget {
                         ),
                       )
                     : ListView(
-                        padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 18, 18),
+                        padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 18, 22),
                         children: <Widget>[
                           GlassGroupedSection(
                             surfaceStyle: GlassSurfaceStyle.solid,
@@ -144,6 +138,7 @@ final class MatchOverrideSheet extends HookWidget {
                             children: <Widget>[
                               for (final PluginSearchResult hit in results.value)
                                 GlassListTile(
+                                  semanticsChecked: item.selectedMatch?.ref == hit.ref,
                                   onTap: () {
                                     onPicked(hit);
                                     Navigator.of(context).pop();
