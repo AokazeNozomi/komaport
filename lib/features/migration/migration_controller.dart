@@ -9,7 +9,7 @@ import 'package:komaport/features/extensions/extensions_controller.dart';
 import 'package:komaport/features/migration/migration_service.dart';
 import 'package:komaport/features/settings/settings_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource/unisource.dart';
 
 enum MigrationStage {
   empty,

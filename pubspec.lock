@@ -308,7 +308,7 @@ packages:
     source: hosted
     version: "3.1.14"
   desktop_webview:
-    dependency: "direct main"
+    dependency: transitive
     description:
       path: "packages/platforms/desktop_webview"
       ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
@@ -1308,7 +1308,7 @@ packages:
     source: hosted
     version: "0.10.14"
   source_runtime:
-    dependency: "direct main"
+    dependency: transitive
     description:
       path: "packages/sources/source_runtime"
       ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
@@ -1317,7 +1317,7 @@ packages:
     source: git
     version: "0.0.1"
   source_runtime_android:
-    dependency: "direct main"
+    dependency: transitive
     description:
       path: "packages/platforms/source_runtime_android"
       ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
@@ -1335,7 +1335,7 @@ packages:
     source: git
     version: "0.1.0"
   source_runtime_ios:
-    dependency: "direct main"
+    dependency: transitive
     description:
       path: "packages/platforms/source_runtime_ios"
       ref: d98ebeaae8bd924041e6207027de93d23cbff8d3

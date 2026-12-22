@@ -8,7 +8,7 @@ import 'package:komaport/features/migration/migration_service.dart';
 import 'package:komaport/features/settings/settings_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource/unisource.dart';
 
 final NotifierProvider<ExtensionsController, ExtensionLibraryState> extensionsControllerProvider =
     NotifierProvider<ExtensionsController, ExtensionLibraryState>(ExtensionsController.new);

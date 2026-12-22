@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource/unisource.dart';
 
 /// Host-level backup conversion service pairing [FormatRegistry] and
 /// [RuntimeRegistry] (provided by the IO runtime bootstrap or portable web

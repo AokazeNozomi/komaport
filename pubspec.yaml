@@ -16,11 +16,6 @@ workspace:
 dependencies:
   cupertino_icons: ^2.0.0
   dart_mappable: ^4.2.2
-  desktop_webview:
-    git:
-      url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/platforms/desktop_webview
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   file_selector: ^1.0.3
   flutter:
     sdk: flutter
@@ -43,25 +38,10 @@ dependencies:
   riverpod: ^3.0.0
   riverpod_annotation: ^4.0.0
   shared_preferences: ^2.3.3
-  source_runtime:
-    git:
-      url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/sources/source_runtime
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
-  source_runtime_android:
-    git:
-      url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/platforms/source_runtime_android
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   source_runtime_flutter:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/sources/source_runtime_flutter
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
-  source_runtime_ios:
-    git:
-      url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/platforms/source_runtime_ios
       ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   unisource:
     git:
