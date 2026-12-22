@@ -38,7 +38,7 @@ dependencies:
       ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   sqflite_common: ^2.5.4
   sqflite_common_ffi: ^2.3.3
-  sqflite_common_ffi_web: ^0.4.4
+  sqflite_common_ffi_web: ^1.2.2
   unisource:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
