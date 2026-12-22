@@ -85,7 +85,10 @@ jobs:
     steps:
       - name: Enable Git Long Paths
         if: runner.os == 'Windows'
-        run: git config --system core.longpaths true
+        run: |
+          git config --system core.longpaths true
+          echo "CARGO_TARGET_DIR=C:\t" | Out-File -Append -LiteralPath $Env:GITHUB_ENV
+        shell: pwsh
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -330,7 +333,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Enable Git Long Paths
-        run: git config --system core.longpaths true
+        run: |
+          git config --system core.longpaths true
+          echo "CARGO_TARGET_DIR=C:\t" | Out-File -Append -LiteralPath $Env:GITHUB_ENV
+        shell: pwsh
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -441,7 +447,10 @@ jobs:
     steps:
       - name: Enable Git Long Paths
         if: runner.os == 'Windows'
-        run: git config --system core.longpaths true
+        run: |
+          git config --system core.longpaths true
+          echo "CARGO_TARGET_DIR=C:\t" | Out-File -Append -LiteralPath $Env:GITHUB_ENV
+        shell: pwsh
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
