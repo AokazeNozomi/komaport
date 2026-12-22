@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:ffi/ffi.dart';
 import 'package:win32/win32.dart';
 
-int? _savedMode;
+CONSOLE_MODE? _savedMode;
 
 /// Enables ENABLE_VIRTUAL_TERMINAL_INPUT on the Windows console stdin handle.
 ///
@@ -14,16 +14,17 @@ int? _savedMode;
 void enableVirtualTerminalInput() {
   if (!Platform.isWindows) return;
   try {
-    final int handle = GetStdHandle(STD_INPUT_HANDLE);
-    if (handle == INVALID_HANDLE_VALUE) return;
+    final HANDLE handle = GetStdHandle(STD_INPUT_HANDLE).value;
+    if (!handle.isValid) return;
 
     final Pointer<Uint32> pMode = calloc<Uint32>();
     try {
-      if (GetConsoleMode(handle, pMode) == FALSE) return;
-      _savedMode = pMode.value;
+      if (!GetConsoleMode(handle, pMode).value) return;
+      final currentMode = CONSOLE_MODE(pMode.value);
+      _savedMode = currentMode;
       SetConsoleMode(
         handle,
-        pMode.value | ENABLE_VIRTUAL_TERMINAL_INPUT,
+        currentMode | ENABLE_VIRTUAL_TERMINAL_INPUT,
       );
     } finally {
       calloc.free(pMode);
@@ -36,11 +37,11 @@ void enableVirtualTerminalInput() {
 /// Restores the original console mode saved by [enableVirtualTerminalInput].
 void restoreConsoleMode() {
   if (!Platform.isWindows) return;
-  final int? saved = _savedMode;
+  final CONSOLE_MODE? saved = _savedMode;
   if (saved == null) return;
   try {
-    final int handle = GetStdHandle(STD_INPUT_HANDLE);
-    if (handle != INVALID_HANDLE_VALUE) {
+    final HANDLE handle = GetStdHandle(STD_INPUT_HANDLE).value;
+    if (handle.isValid) {
       SetConsoleMode(handle, saved);
     }
     _savedMode = null;
