@@ -5,7 +5,7 @@ import 'package:komaport/features/migration/migration_controller.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Apple Liquid Glass modal sheet presented via [GlassModalSheet.show] for
+/// Apple adaptive modal sheet presented via [showKomaAdaptiveSheet] for
 /// searching destination extensions to override or skip an individual title.
 final class MatchOverrideSheet extends HookWidget {
   const MatchOverrideSheet({
@@ -27,21 +27,18 @@ final class MatchOverrideSheet extends HookWidget {
     required Future<List<PluginSearchResult>> Function(String query) onSearch,
     required ValueChanged<PluginSearchResult> onPicked,
     required VoidCallback onSkip,
-  }) {
-    final KomaPalette p = KomaPalette.of(context);
-    return GlassModalSheet.show<void>(
-      context: context,
-      halfSize: 0.72,
-      expandedColor: p.backdropMid,
-      expandedDarkColor: p.backdropMid,
-      builder: (BuildContext context) => MatchOverrideSheet(
-        item: item,
-        onSearch: onSearch,
-        onPicked: onPicked,
-        onSkip: onSkip,
-      ),
-    );
-  }
+  }) => showKomaAdaptiveSheet<void>(
+    context: context,
+    compactHalfSize: 0.72,
+    desktopMaxWidth: 560,
+    desktopMaxHeight: 620,
+    builder: (BuildContext context) => MatchOverrideSheet(
+      item: item,
+      onSearch: onSearch,
+      onPicked: onPicked,
+      onSkip: onSkip,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +131,7 @@ final class MatchOverrideSheet extends HookWidget {
                           GlassGroupedSection(
                             surfaceStyle: GlassSurfaceStyle.solid,
                             shape: komaSectionShape,
-                            color: p.surface,
+                            color: p.sheetCard,
                             children: <Widget>[
                               for (final PluginSearchResult hit in results.value)
                                 GlassListTile(

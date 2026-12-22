@@ -160,6 +160,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Show adult sources'), findsOneWidget);
+    // Desktop / iPad presents a centered Apple Form Sheet, not a mobile bottom drawer.
+    expect(find.byType(GlassModalSheet), findsNothing);
+  });
+
+  testWidgets('compact mobile layout presents Settings in a native GlassModalSheet', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(393, 852);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final SharedPreferences prefs = await _prefsWith();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: <Override>[sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: const KomaPortApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GlassModalSheet), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Show adult sources'), findsOneWidget);
   });
 
   testWidgets('Extensions tab supports Edit/Done uninstall without 3-dot row buttons', (

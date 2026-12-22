@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Apple Liquid Glass modal sheet presented via [GlassModalSheet.show] for
+/// Apple adaptive modal sheet presented via [showKomaAdaptiveSheet] for
 /// browsing titles decoded from the opened backup.
 final class BackupLibrarySheet extends StatelessWidget {
   const BackupLibrarySheet({
@@ -19,16 +19,12 @@ final class BackupLibrarySheet extends StatelessWidget {
     BuildContext context, {
     required String fileName,
     required List<SourceMangaData> entries,
-  }) {
-    final KomaPalette p = KomaPalette.of(context);
-    return GlassModalSheet.show<void>(
-      context: context,
-      halfSize: 0.7,
-      expandedColor: p.backdropMid,
-      expandedDarkColor: p.backdropMid,
-      builder: (BuildContext context) => BackupLibrarySheet(fileName: fileName, entries: entries),
-    );
-  }
+  }) => showKomaAdaptiveSheet<void>(
+    context: context,
+    desktopMaxWidth: 560,
+    desktopMaxHeight: 620,
+    builder: (BuildContext context) => BackupLibrarySheet(fileName: fileName, entries: entries),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +76,7 @@ final class BackupLibrarySheet extends StatelessWidget {
                     GlassGroupedSection(
                       surfaceStyle: GlassSurfaceStyle.solid,
                       shape: komaSectionShape,
-                      color: p.surface,
+                      color: p.sheetCard,
                       children: <Widget>[
                         for (final SourceMangaData item in entries)
                           GlassListTile(

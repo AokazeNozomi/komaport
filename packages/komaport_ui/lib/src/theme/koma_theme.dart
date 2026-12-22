@@ -101,6 +101,16 @@ final class KomaPalette extends ThemeExtension<KomaPalette> {
 
   bool get isDark => brightness == Brightness.dark;
 
+  /// Elevated grouped-sheet canvas matching Apple's modal/Form Sheet hierarchy:
+  /// `#1C1C1E` (elevated `systemGroupedBackground`) in dark mode and `#F2F2F7`
+  /// in light mode.
+  Color get sheetBackground => isDark ? surface : surfaceSecondary;
+
+  /// Elevated inset-grouped card fill inside a modal/Form Sheet:
+  /// `#2C2C2E` (elevated `secondarySystemGroupedBackground`) in dark mode and
+  /// `#FFFFFF` in light mode.
+  Color get sheetCard => isDark ? surfaceSecondary : surface;
+
   // ignore: prefer_constructors_over_static_methods
   static KomaPalette of(BuildContext context) {
     final KomaPalette? ext = Theme.of(context).extension<KomaPalette>();

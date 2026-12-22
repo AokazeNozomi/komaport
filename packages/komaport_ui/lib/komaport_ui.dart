@@ -4,6 +4,7 @@ library;
 
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
+export 'src/components/koma_adaptive_sheet.dart';
 export 'src/components/koma_backdrop.dart';
 export 'src/components/koma_checkmark.dart';
 export 'src/components/koma_cover.dart';
