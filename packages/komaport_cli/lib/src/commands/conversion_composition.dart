@@ -8,8 +8,7 @@ import 'package:komaport_cli/src/formats/tachimanga/tachimanga_backup.dart';
 import 'package:komaport_cli/src/pipeline/desktop_tachi_runtime.dart';
 import 'package:komaport_core/komaport_core.dart';
 import 'package:path/path.dart' as p;
-import 'package:source_runtime/source_runtime.dart';
-import 'package:unisource/unisource.dart';
+import 'package:unisource/io.dart';
 
 /// The CLI composition root: portable codecs and writers plus Tachimanga
 /// (SQLite) and Mangayomi codecs and the Tachimanga <-> Tachi direct converter.

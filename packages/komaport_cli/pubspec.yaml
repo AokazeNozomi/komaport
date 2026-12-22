@@ -20,7 +20,7 @@ dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/platforms/desktop_webview
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   ffi: ^2.2.0
   fixnum: ^1.1.1
   http: ^1.4.0
@@ -35,7 +35,7 @@ dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/sources/source_runtime
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   sqflite_common: ^2.5.4
   sqflite_common_ffi: ^2.3.3
   sqflite_common_ffi_web: ^0.4.4
@@ -43,7 +43,7 @@ dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/unisource
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   uuid: ^4.5.1
   win32: ^5.15.0
   xcode_parser: ^2.1.0
@@ -53,7 +53,7 @@ dev_dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/app_lints
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   build_runner: ^2.13.1
   checks: ^0.3.0
   dart_mappable_builder: ^4.2.3
@@ -61,5 +61,5 @@ dev_dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/source_runtime_testing
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   test: ^1.24.0

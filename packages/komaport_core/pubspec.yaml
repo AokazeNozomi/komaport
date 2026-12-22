@@ -26,14 +26,14 @@ dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/sources/source_runtime
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
 
 dev_dependencies:
   app_lints:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/app_lints
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   build_runner: ^2.4.11
   checks: ^0.3.0
   dart_mappable_builder: ^4.2.3

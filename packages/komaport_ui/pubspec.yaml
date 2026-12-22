@@ -21,6 +21,6 @@ dev_dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/app_lints
-      ref: 174458e4754aa5b25893c6377a8f4dbebd9b8712
+      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   flutter_test:
     sdk: flutter
