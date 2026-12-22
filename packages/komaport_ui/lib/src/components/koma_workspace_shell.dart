@@ -29,7 +29,7 @@ final class KomaDestination {
 /// Adaptive Apple Liquid Glass workspace shell built directly on
 /// `liquid_glass_widgets` (`GlassScaffold`, `GlassAppBar`, `GlassTabBar.bottom`,
 /// `GlassButtonGroup.icons`, `GlassIconButton`, `GlassContainer`) with strict
-/// adherence to Apple iOS 26 / macOS 26 Liquid Glass guidelines:
+/// adherence to Apple iOS 27 / macOS 27 Liquid Glass guidelines:
 /// - Zero glass-on-glass stacking (solid controls inside the floating glass
 ///   sidebar; true refractive glass controls floating over the content canvas).
 /// - `width >= 840pt`: Collapsible floating `28pt`-superellipse Liquid Glass
@@ -165,7 +165,6 @@ final class _KomaWorkspaceShellState extends State<KomaWorkspaceShell> {
     return GlassScaffold(
       background: const KomaBackdrop(child: SizedBox.expand()),
       appBar: GlassAppBar(
-        surfaceStyle: GlassAppBarSurfaceStyle.transparent,
         centerTitle: false,
         title: Text(
           widget.title,

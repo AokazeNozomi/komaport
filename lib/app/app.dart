@@ -7,7 +7,7 @@ import 'package:komaport/app/workspace_view.dart';
 import 'package:komaport/features/settings/settings_controller.dart';
 import 'package:komaport_ui/komaport_ui.dart';
 
-/// Root Flutter widget wiring KomaPort's Apple iOS 26 [GlassTheme],
+/// Root Flutter widget wiring KomaPort's Apple iOS 27 [GlassTheme],
 /// [CupertinoTheme], Monochrome Liquid Glass light/dark palettes, and
 /// adaptive workspace shell.
 final class KomaPortApp extends ConsumerWidget {

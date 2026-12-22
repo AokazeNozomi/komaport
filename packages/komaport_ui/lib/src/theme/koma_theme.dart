@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 /// Monochrome Liquid Glass color tokens and typography conventions for KomaPort,
-/// aligned with Apple iOS 26 Liquid Glass guidelines where content (manga
+/// aligned with Apple iOS 27 Liquid Glass guidelines where content (manga
 /// covers and extension icons) provides the primary color on screen.
 @immutable
 final class KomaPalette extends ThemeExtension<KomaPalette> {
@@ -181,14 +181,14 @@ final class KomaPalette extends ThemeExtension<KomaPalette> {
   }
 }
 
-/// Builds KomaPort's light and dark themes + simulator-calibrated Apple iOS 26
+/// Builds KomaPort's light and dark themes + calibrated Apple iOS 27
 /// [GlassThemeData] and [CupertinoThemeData].
 abstract final class KomaPortTheme {
   static ThemeData dark() => _build(KomaPalette.dark());
 
   static ThemeData light() => _build(KomaPalette.light());
 
-  static GlassThemeData glassThemeData({Brightness? brightness}) => GlassThemeData.ios26(brightness: brightness);
+  static GlassThemeData glassThemeData({Brightness? brightness}) => GlassThemeData.ios27(brightness: brightness);
 
   static CupertinoThemeData cupertinoTheme(Brightness brightness) {
     final p = brightness == Brightness.dark ? KomaPalette.dark() : KomaPalette.light();
