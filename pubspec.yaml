@@ -14,7 +14,7 @@ workspace:
   - packages/komaport_ui
 
 dependencies:
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   dart_mappable: ^4.2.2
   desktop_webview:
     git:
