@@ -20,7 +20,7 @@ dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/platforms/desktop_webview
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   file_selector: ^1.0.3
   flutter:
     sdk: flutter
@@ -47,27 +47,27 @@ dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/sources/source_runtime
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   source_runtime_android:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/platforms/source_runtime_android
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   source_runtime_flutter:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/sources/source_runtime_flutter
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   source_runtime_ios:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/platforms/source_runtime_ios
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   unisource:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/unisource
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   url_launcher: ^6.3.3
   window_manager: ^0.5.1
 
@@ -76,7 +76,7 @@ dependency_overrides:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: third_party/flutter_inappwebview_linux_stub
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   propertylistserialization:
     path: third_party/propertylistserialization
 
@@ -85,7 +85,7 @@ dev_dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/app_lints
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
   build_runner: ^2.13.1
   checks: ^0.3.0
   dart_mappable_builder: ^4.2.3
@@ -99,7 +99,7 @@ dev_dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/source_runtime_testing
-      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
 
 flutter:
   uses-material-design: true

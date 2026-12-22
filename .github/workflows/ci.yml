@@ -1,13 +1,19 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
-  contents: read
+  contents: write
 
 env:
   FLUTTER_CHANNEL: stable
@@ -18,8 +24,25 @@ env:
   GIT_COMMITTER_EMAIL: 272103650+AokazeNozomi@users.noreply.github.com
 
 jobs:
-  analyze-and-test:
-    name: Analyze & Test
+  no_binaries:
+    name: Verify No Binaries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Reject committed binary artifacts
+        run: |
+          binaries="$(git ls-files | grep -E '\.(apk|jar|dex|so|dll|dylib|exe|wasm|aix|p12|zip|tar|gz|tgz|xz|7z|class|aib|tachibk|tmb|pas4)$' || true)"
+          if [ -n "$binaries" ]; then
+            echo "::error::Compiled binary files are not allowed in this repository."
+            echo "$binaries"
+            exit 1
+          fi
+
+  analyze:
+    name: Analyze & Format
+    needs: [no_binaries]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -44,11 +67,47 @@ jobs:
           dart analyze --fatal-infos packages/komaport_cli
           dart analyze --fatal-infos packages/komaport_ui lib test
 
-      - name: Test komaport_core (VM + Chrome)
+  test:
+    name: Test (${{ matrix.os }})
+    needs: [analyze]
+    timeout-minutes: 45
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            architecture: x64
+          - os: windows-latest
+            architecture: x64
+          - os: macos-15
+            architecture: arm64
+    steps:
+      - name: Enable Git Long Paths
+        if: runner.os == 'Windows'
+        run: git config --system core.longpaths true
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: ${{ matrix.architecture }}
+          cache: true
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -y && sudo apt-get install -y libsqlite3-dev
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Test komaport_core
         working-directory: packages/komaport_core
-        run: |
-          dart test
-          dart test --platform chrome
+        run: dart test
 
       - name: Test komaport_cli
         working-directory: packages/komaport_cli
@@ -56,3 +115,384 @@ jobs:
 
       - name: Test KomaPort Flutter app
         run: flutter test
+
+  test_web:
+    name: Test (Web)
+    needs: [analyze]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Test komaport_core (Chrome)
+        working-directory: packages/komaport_core
+        run: dart test --platform chrome
+
+  build_web:
+    name: Build Flutter for Web
+    needs: [test, test_web]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Web
+        run: flutter build web --release --base-href="/${{ github.event.repository.name }}/"
+
+      - name: Upload Web Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-web
+          path: build/web
+
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4
+        with:
+          branch: gh-pages
+          folder: build/web
+
+  build_android:
+    name: Build Flutter for Android
+    needs: [test]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@387ac29b308b003ca37ba93a6cab5eb57c8f5f93 # v4.0.0
+        with:
+          distribution: corretto
+          java-version: "21"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Universal APK & App Bundle
+        run: |
+          flutter build apk --release
+          flutter build appbundle --release
+          mv build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/komaport-${{ github.ref_name }}-android.apk"
+          mv build/app/outputs/bundle/release/app-release.aab "build/app/outputs/bundle/release/komaport-${{ github.ref_name }}-android.aab"
+
+      - name: Upload Android Artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-android
+          path: |
+            build/app/outputs/flutter-apk/komaport-*.apk
+            build/app/outputs/bundle/release/komaport-*.aab
+
+      - name: Release Android Artifacts
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: |
+            build/app/outputs/flutter-apk/komaport-*.apk
+            build/app/outputs/bundle/release/komaport-*.aab
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+  build_ios:
+    name: Build Flutter for iOS (Unsigned)
+    needs: [test]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: arm64
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+          targets: aarch64-apple-ios
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Unsigned IPA
+        run: |
+          flutter build ios --release --no-codesign
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          ln -s ../Runner.app Payload/Runner.app
+          zip -r "komaport-${{ github.ref_name }}-ios.ipa" Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-ios
+          path: build/ios/iphoneos/komaport-*.ipa
+
+      - name: Release IPA
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/ios/iphoneos/komaport-*.ipa
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+  build_macos:
+    name: Build Flutter for macOS
+    needs: [test]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: arm64
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build macOS App Archive
+        run: |
+          flutter build macos --release
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/macos/Build/Products/Release/KomaPort.app \
+            "build/komaport-${{ github.ref_name }}-macos.zip"
+
+      - name: Upload macOS Archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-macos
+          path: build/komaport-*-macos.zip
+
+      - name: Release macOS Archive
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/komaport-*-macos.zip
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+  build_windows:
+    name: Build Flutter for Windows x64
+    needs: [test]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: windows-latest
+    steps:
+      - name: Enable Git Long Paths
+        run: git config --system core.longpaths true
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: x64
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows Release
+        run: |
+          flutter build windows --release
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "build/komaport-${{ github.ref_name }}-windows-x64.zip"
+        shell: pwsh
+
+      - name: Upload Windows Archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-windows-x64
+          path: build/komaport-*-windows-x64.zip
+
+      - name: Release Windows Archive
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/komaport-*-windows-x64.zip
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+  build_linux:
+    name: Build Flutter for Linux x64
+    needs: [test]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y libwebkit2gtk-4.1-dev clang cmake ninja-build pkg-config libgtk-3-dev libsqlite3-dev
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: x64
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Linux Release
+        run: |
+          flutter build linux --release
+          tar -czf "build/komaport-${{ github.ref_name }}-linux-x64.tar.gz" -C build/linux/x64/release/bundle .
+
+      - name: Upload Linux Archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-linux-x64
+          path: build/komaport-*-linux-x64.tar.gz
+
+      - name: Release Linux Archive
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/komaport-*-linux-x64.tar.gz
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+  build_cli:
+    name: Build CLI (${{ matrix.label }})
+    needs: [test]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            architecture: x64
+            label: linux-x64
+          - os: windows-latest
+            architecture: x64
+            label: windows-x64
+          - os: macos-15
+            architecture: arm64
+            label: macos-arm64
+    steps:
+      - name: Enable Git Long Paths
+        if: runner.os == 'Windows'
+        run: git config --system core.longpaths true
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -y && sudo apt-get install -y libsqlite3-dev
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: ${{ matrix.architecture }}
+          cache: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build CLI bundle
+        working-directory: packages/komaport_cli
+        run: dart build cli
+
+      - name: Package CLI (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p build/cli-out
+          tar -czf "build/cli-out/komaport-${{ github.ref_name }}-cli-${{ matrix.label }}.tar.gz" -C packages/komaport_cli/build/cli/bundle .
+
+      - name: Package CLI (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build/cli-out | Out-Null
+          Compress-Archive -Path packages/komaport_cli/build/cli/bundle/* -DestinationPath "build/cli-out/komaport-${{ github.ref_name }}-cli-${{ matrix.label }}.zip"
+
+      - name: Upload CLI Archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: komaport-${{ github.ref_name }}-cli-${{ matrix.label }}
+          path: build/cli-out/*
+
+      - name: Release CLI Archive
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/cli-out/*
+          allowUpdates: true
+          omitBodyDuringUpdate: true

@@ -13,8 +13,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/sources/aidoku_plugin_loader"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -70,8 +70,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/dev/app_lints"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "1.0.0"
@@ -311,8 +311,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/platforms/desktop_webview"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -485,8 +485,8 @@ packages:
     dependency: "direct overridden"
     description:
       path: "third_party/flutter_inappwebview_linux_stub"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.1.0-beta.1"
@@ -693,8 +693,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/sources/js_source_runtime"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -710,8 +710,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/jsoup"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -767,8 +767,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/sources/mangayomi_plugin_loader"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -864,8 +864,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/sources/paperback_plugin_loader"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1024,8 +1024,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/quickjs"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1129,8 +1129,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/scraper"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1303,8 +1303,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/sources/source_runtime"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1312,8 +1312,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/platforms/source_runtime_android"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1321,8 +1321,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/sources/source_runtime_flutter"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.1.0"
@@ -1330,8 +1330,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/platforms/source_runtime_ios"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1339,8 +1339,8 @@ packages:
     dependency: "direct dev"
     description:
       path: "packages/dev/source_runtime_testing"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1428,8 +1428,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/swiftsoup"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1445,8 +1445,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/sources/tachi_plugin_loader"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1502,8 +1502,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/unisource"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.1.0"
@@ -1607,8 +1607,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/wasm3"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1624,8 +1624,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/wasm_runner"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
@@ -1665,8 +1665,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/engines/web_wasm_runner"
-      ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
-      resolved-ref: "19c1bd40950be31ff69d0371ec0b25d52279ca38"
+      ref: c989055464d9209a32c94988c4fb57ab66f7c041
+      resolved-ref: c989055464d9209a32c94988c4fb57ab66f7c041
       url: "https://github.com/AokazeNozomi/unisource.git"
     source: git
     version: "0.0.1"
