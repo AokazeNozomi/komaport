@@ -1,0 +1,34 @@
+include: package:app_lints/analysis_options.yaml
+
+solid_lints:
+  diagnostics:
+    avoid_using_api:
+      entries:
+        - class_name: EdgeInsets
+          source: package:flutter
+          reason: Use `EdgeInsetsDirectional` instead.
+        - class_name: Positioned
+          source: package:flutter
+          reason: Use `PositionedDirectional` instead.
+        - class_name: Alignment
+          source: package:flutter
+          reason: Use `AlignmentDirectional` instead.
+        - class_name: Border
+          source: package:flutter
+          reason: Use `BorderDirectional` instead.
+        - class_name: BorderRadius
+          source: package:flutter
+          reason: Use `BorderRadiusDirectional` instead.
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+formatter:
+  page_width: 120

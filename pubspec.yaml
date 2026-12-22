@@ -1,0 +1,105 @@
+name: komaport
+description: Convert manga reader backups and migrate libraries across Aidoku, Paperback, Tachiyomi/Mihon, and Mangayomi.
+publish_to: none
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0 <4.0.0"
+
+workspace:
+  - packages/komaport_core
+  - packages/komaport_cli
+  - packages/komaport_ui
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  dart_mappable: ^4.2.2
+  desktop_webview:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/platforms/desktop_webview
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  file_selector: ^1.0.3
+  flutter:
+    sdk: flutter
+  flutter_hooks: ^0.21.4
+  flutter_inappwebview: ^6.2.0-beta.3
+  flutter_web_plugins:
+    sdk: flutter
+  go_router: ^18.2.1
+  hooks_riverpod: ^3.0.0
+  http: ^1.4.0
+  komaport_core:
+    path: packages/komaport_core
+  komaport_ui:
+    path: packages/komaport_ui
+  liquid_glass_widgets: ^1.32.0
+  logging: ^1.2.0
+  package_info_plus: ^9.0.1
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  riverpod: ^3.0.0
+  riverpod_annotation: ^4.0.0
+  shared_preferences: ^2.3.3
+  source_runtime:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/sources/source_runtime
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  source_runtime_android:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/platforms/source_runtime_android
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  source_runtime_flutter:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/sources/source_runtime_flutter
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  source_runtime_ios:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/platforms/source_runtime_ios
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  unisource:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/unisource
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  url_launcher: ^6.3.3
+  window_manager: ^0.5.1
+
+dependency_overrides:
+  flutter_inappwebview_linux:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: third_party/flutter_inappwebview_linux_stub
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  propertylistserialization:
+    path: third_party/propertylistserialization
+
+dev_dependencies:
+  app_lints:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/dev/app_lints
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  build_runner: ^2.13.1
+  checks: ^0.3.0
+  dart_mappable_builder: ^4.2.3
+  flutter_test:
+    sdk: flutter
+  komaport_cli:
+    path: packages/komaport_cli
+  riverpod_generator: ^4.0.0
+  riverpod_lint: ^3.2.0
+  source_runtime_testing:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/dev/source_runtime_testing
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+
+flutter:
+  uses-material-design: true

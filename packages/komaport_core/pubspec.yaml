@@ -1,0 +1,41 @@
+name: komaport_core
+description: >-
+  Portable manga backup conversion core: Aidoku, Paperback, and Tachiyomi/Mihon
+  codecs, normalized library data, chapter reconciliation, loss accounting,
+  destination writers, and migration pipeline built directly on Unisource contracts.
+version: 0.1.0
+repository: https://github.com/AokazeNozomi/komaport
+issue_tracker: https://github.com/AokazeNozomi/komaport/issues
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+
+dependencies:
+  archive: ^4.0.0
+  characters: ^1.3.0
+  collection: ^1.19.0
+  crypto: ^3.0.8
+  dart_mappable: ^4.2.2
+  fixnum: ^1.1.1
+  meta: ^1.12.0
+  propertylistserialization: ^1.5.0
+  protobuf: ^3.1.0
+  source_runtime:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/sources/source_runtime
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+
+dev_dependencies:
+  app_lints:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/dev/app_lints
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  build_runner: ^2.4.11
+  checks: ^0.3.0
+  dart_mappable_builder: ^4.2.3
+  path: ^1.9.0
+  test: ^1.24.0

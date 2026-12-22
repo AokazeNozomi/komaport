@@ -1,0 +1,26 @@
+name: komaport_ui
+description: Monochrome Liquid Glass design system and shared presentation components for KomaPort.
+version: 0.1.0
+repository: https://github.com/AokazeNozomi/komaport
+issue_tracker: https://github.com/AokazeNozomi/komaport/issues
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0 <4.0.0"
+resolution: workspace
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  liquid_glass_widgets: ^1.32.0
+
+dev_dependencies:
+  app_lints:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/dev/app_lints
+      ref: 19c1bd40950be31ff69d0371ec0b25d52279ca38
+  flutter_test:
+    sdk: flutter

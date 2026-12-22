@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_CHANNEL: stable
+  FLUTTER_VERSION: 3.50.0
+  GIT_AUTHOR_NAME: AokazeNozomi
+  GIT_AUTHOR_EMAIL: 272103650+AokazeNozomi@users.noreply.github.com
+  GIT_COMMITTER_NAME: AokazeNozomi
+  GIT_COMMITTER_EMAIL: 272103650+AokazeNozomi@users.noreply.github.com
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test packages/komaport_core packages/komaport_cli packages/komaport_ui
+
+      - name: Analyze packages and app
+        run: |
+          dart analyze --fatal-infos packages/komaport_core
+          dart analyze --fatal-infos packages/komaport_cli
+          dart analyze --fatal-infos packages/komaport_ui lib test
+
+      - name: Test komaport_core (VM + Chrome)
+        working-directory: packages/komaport_core
+        run: |
+          dart test
+          dart test --platform chrome
+
+      - name: Test komaport_cli
+        working-directory: packages/komaport_cli
+        run: dart test
+
+      - name: Test KomaPort Flutter app
+        run: flutter test
