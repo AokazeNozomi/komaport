@@ -74,8 +74,6 @@ final class BackupLibrarySheet extends StatelessWidget {
                   padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 18, 22),
                   children: <Widget>[
                     GlassGroupedSection(
-                      surfaceStyle: GlassSurfaceStyle.solid,
-                      shape: komaSectionShape,
                       color: p.sheetCard,
                       children: <Widget>[
                         for (final SourceMangaData item in entries)

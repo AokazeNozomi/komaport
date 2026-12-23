@@ -1,6 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 /// Standard iOS 26 inset-grouped card corner shape (`16pt` superellipse)
 /// shared across all solid `GlassGroupedSection` cards.

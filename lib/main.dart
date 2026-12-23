@@ -14,7 +14,7 @@ import 'package:window_manager/window_manager.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await LiquidGlassWidgets.initialize();
+  await LiquidGlass.precache();
 
   if (!kIsWeb && _isDesktopTarget()) {
     await windowManager.ensureInitialized();

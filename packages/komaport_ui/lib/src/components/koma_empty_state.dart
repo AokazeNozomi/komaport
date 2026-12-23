@@ -1,12 +1,13 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:komaport_ui/src/components/koma_primary_button.dart';
+import 'package:komaport_ui/src/glass/glass_container.dart';
 import 'package:komaport_ui/src/icons/koma_icon.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 /// Centered smoked-crystal empty/welcome state: `88pt` Apple Liquid Glass
-/// circular emblem inheriting [GlassTheme], bold `22pt` title, concise
+/// circular emblem inheriting `GlassTheme`, bold `22pt` title, concise
 /// secondary copy, sapphire prominent [KomaPrimaryButton], and optional
 /// borderless [KomaTextAction].
 final class KomaEmptyState extends StatelessWidget {

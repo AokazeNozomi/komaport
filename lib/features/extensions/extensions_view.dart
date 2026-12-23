@@ -102,8 +102,6 @@ final class ExtensionsView extends HookConsumerWidget {
               if (library.errorMessage != null) ...<Widget>[
                 const SizedBox(height: 14),
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     GlassListTile(
@@ -123,8 +121,6 @@ final class ExtensionsView extends HookConsumerWidget {
                   ),
                 ),
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     for (final item in updates)
@@ -155,8 +151,6 @@ final class ExtensionsView extends HookConsumerWidget {
               KomaSectionHeader(title: 'Installed', count: installedList.length),
               if (installedList.isEmpty)
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     GlassListTile(
@@ -175,8 +169,6 @@ final class ExtensionsView extends HookConsumerWidget {
                 )
               else
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     for (final InstalledExtension ext in installedList)
@@ -222,8 +214,6 @@ final class ExtensionsView extends HookConsumerWidget {
                 ),
                 if (available.isEmpty)
                   GlassGroupedSection(
-                    surfaceStyle: GlassSurfaceStyle.solid,
-                    shape: komaSectionShape,
                     color: p.surface,
                     children: <Widget>[
                       GlassListTile(
@@ -238,8 +228,6 @@ final class ExtensionsView extends HookConsumerWidget {
                   )
                 else
                   GlassGroupedSection(
-                    surfaceStyle: GlassSurfaceStyle.solid,
-                    shape: komaSectionShape,
                     color: p.surface,
                     children: <Widget>[
                       for (final UnisourceCatalogEntry entry in available.take(80))

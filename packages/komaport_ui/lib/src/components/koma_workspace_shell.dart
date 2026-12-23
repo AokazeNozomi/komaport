@@ -3,10 +3,14 @@ import 'package:flutter/cupertino.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:komaport_ui/src/components/koma_backdrop.dart';
+import 'package:komaport_ui/src/glass/glass_buttons.dart';
+import 'package:komaport_ui/src/glass/glass_container.dart';
+import 'package:komaport_ui/src/glass/glass_scaffold.dart';
+import 'package:komaport_ui/src/glass/glass_theme.dart';
 import 'package:komaport_ui/src/icons/koma_icon.dart';
 import 'package:komaport_ui/src/theme/koma_border.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 /// One top-level destination in KomaPort's workspace shell.
 @immutable
@@ -27,7 +31,7 @@ final class KomaDestination {
 }
 
 /// Adaptive Apple Liquid Glass workspace shell built directly on
-/// `liquid_glass_widgets` (`GlassScaffold`, `GlassAppBar`, `GlassTabBar.bottom`,
+/// `liquid_glass_renderer` (`GlassScaffold`, `GlassAppBar`, `GlassTabBar.bottom`,
 /// `GlassButtonGroup.icons`, `GlassIconButton`, `GlassContainer`) with strict
 /// adherence to Apple iOS 27 / macOS 27 Liquid Glass guidelines:
 /// - Zero glass-on-glass stacking (solid controls inside the floating glass
@@ -95,10 +99,6 @@ final class _KomaWorkspaceShellState extends State<KomaWorkspaceShell> {
             start: 18,
             child: GlassButtonGroup.icons(
               useOwnLayer: true,
-              showDividers: true,
-              borderRadius: 22,
-              iconSize: 17,
-              itemPadding: const EdgeInsetsDirectional.all(10),
               items: <GlassButtonGroupItem>[
                 GlassButtonGroupItem(
                   icon: KomaIcon(KomaGlyph.sidebarLeft, size: 17, color: p.labelPrimary),
@@ -165,7 +165,6 @@ final class _KomaWorkspaceShellState extends State<KomaWorkspaceShell> {
     return GlassScaffold(
       background: const KomaBackdrop(child: SizedBox.expand()),
       appBar: GlassAppBar(
-        centerTitle: false,
         title: Text(
           widget.title,
           style: TextStyle(
@@ -178,7 +177,6 @@ final class _KomaWorkspaceShellState extends State<KomaWorkspaceShell> {
         actions: <Widget>[
           GlassButtonGroup.icons(
             useOwnLayer: true,
-            showDividers: true,
             borderRadius: 20,
             iconSize: 17,
             itemPadding: const EdgeInsetsDirectional.all(9),

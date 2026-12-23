@@ -3,8 +3,11 @@ import 'package:flutter/cupertino.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:komaport_ui/src/components/koma_workspace_shell.dart';
+import 'package:komaport_ui/src/glass/glass_container.dart';
+import 'package:komaport_ui/src/glass/glass_overlays.dart';
+import 'package:komaport_ui/src/glass/glass_theme.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 /// Presents modal content according to Apple iOS 27 / iPadOS 27 / macOS 27
 /// Human Interface Guidelines:
@@ -18,8 +21,8 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 ///
 /// Using [GlassSurfaceStyle.solid] for the sheet canvas avoids background text
 /// bleed-through behind grouped section headers and ensures interactive glass
-/// controls inside the sheet ([GlassSegmentedControl], [GlassSwitch],
-/// [GlassSearchBar]) retain full visual fidelity with zero glass-on-glass
+/// controls inside the sheet (`GlassSegmentedControl`, `GlassSwitch`,
+/// `GlassSearchBar`) retain full visual fidelity with zero glass-on-glass
 /// stacking.
 Future<T?> showKomaAdaptiveSheet<T>({
   required BuildContext context,
@@ -34,7 +37,6 @@ Future<T?> showKomaAdaptiveSheet<T>({
     return GlassModalSheet.show<T>(
       context: context,
       halfSize: compactHalfSize,
-      surfaceStyle: GlassSurfaceStyle.solid,
       expandedColor: KomaPalette.light().sheetBackground,
       expandedDarkColor: KomaPalette.dark().sheetBackground,
       builder: builder,
@@ -71,7 +73,6 @@ Future<T?> showKomaAdaptiveSheet<T>({
                 color: dp.sheetBackground,
                 shape: shape,
                 padding: EdgeInsetsDirectional.zero,
-                clipBehavior: Clip.antiAlias,
                 child: Material(
                   type: MaterialType.transparency,
                   child: builder(dialogContext),

@@ -129,8 +129,6 @@ final class MatchOverrideSheet extends HookWidget {
                         padding: const EdgeInsetsDirectional.fromSTEB(18, 0, 18, 22),
                         children: <Widget>[
                           GlassGroupedSection(
-                            surfaceStyle: GlassSurfaceStyle.solid,
-                            shape: komaSectionShape,
                             color: p.sheetCard,
                             children: <Widget>[
                               for (final PluginSearchResult hit in results.value)

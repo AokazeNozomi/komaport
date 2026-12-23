@@ -114,6 +114,10 @@ jobs:
         working-directory: packages/komaport_cli
         run: dart test
 
+      - name: Test komaport_ui
+        working-directory: packages/komaport_ui
+        run: flutter test
+
       - name: Test KomaPort Flutter app
         run: flutter test
 
@@ -258,6 +262,10 @@ jobs:
       - name: Test komaport_cli
         working-directory: packages/komaport_cli
         run: dart test
+
+      - name: Test komaport_ui
+        working-directory: packages/komaport_ui
+        run: flutter test
 
       - name: Test KomaPort Flutter app
         run: flutter test

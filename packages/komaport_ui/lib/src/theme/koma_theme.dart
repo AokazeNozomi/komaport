@@ -2,7 +2,7 @@
 import 'package:flutter/cupertino.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:komaport_ui/src/glass/glass_theme.dart';
 
 /// Monochrome Liquid Glass color tokens and typography conventions for KomaPort,
 /// aligned with Apple iOS 27 Liquid Glass guidelines where content (manga

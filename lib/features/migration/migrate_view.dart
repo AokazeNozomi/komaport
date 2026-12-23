@@ -89,8 +89,6 @@ final class _BackupSetupView extends StatelessWidget {
             const SizedBox(height: 16),
             const KomaSectionHeader(title: 'Source Backup', padding: EdgeInsetsDirectional.fromSTEB(4, 0, 4, 8)),
             GlassGroupedSection(
-              surfaceStyle: GlassSurfaceStyle.solid,
-              shape: komaSectionShape,
               color: p.surface,
               children: <Widget>[
                 GlassListTile(
@@ -120,8 +118,6 @@ final class _BackupSetupView extends StatelessWidget {
             ),
             const KomaSectionHeader(title: 'Destination Format', padding: EdgeInsetsDirectional.fromSTEB(4, 18, 4, 8)),
             GlassGroupedSection(
-              surfaceStyle: GlassSurfaceStyle.solid,
-              shape: komaSectionShape,
               color: p.surface,
               children: <Widget>[
                 Padding(
@@ -142,8 +138,6 @@ final class _BackupSetupView extends StatelessWidget {
             if (migration.errorMessage != null) ...<Widget>[
               const SizedBox(height: 14),
               GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
                 color: p.surface,
                 children: <Widget>[
                   GlassListTile(

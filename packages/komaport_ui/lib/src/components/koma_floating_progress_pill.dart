@@ -1,8 +1,10 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:komaport_ui/src/components/koma_primary_button.dart';
+import 'package:komaport_ui/src/glass/glass_container.dart';
+import 'package:komaport_ui/src/glass/glass_controls.dart';
 import 'package:komaport_ui/src/theme/koma_theme.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 /// Non-blocking floating Apple Liquid Glass status capsule using native
 /// [GlassContainer] and [GlassProgressIndicator.circular].
@@ -37,7 +39,6 @@ final class KomaFloatingProgressPill extends StatelessWidget {
             GlassProgressIndicator.circular(
               value: clamped,
               size: 18,
-              strokeWidth: 2.2,
               color: clamped == null ? p.labelPrimary : p.accent,
             ),
             const SizedBox(width: 12),

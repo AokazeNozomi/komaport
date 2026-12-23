@@ -94,8 +94,6 @@ final class MigrationExtensionsView extends ConsumerWidget {
                 ),
               ),
               GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
                 color: p.surface,
                 children: <Widget>[
                   for (final UnisourceCatalogEntry entry in missingFromBackup)
@@ -121,8 +119,6 @@ final class MigrationExtensionsView extends ConsumerWidget {
             KomaSectionHeader(title: 'Installed', count: installedEntries.length),
             if (installedEntries.isEmpty)
               GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
                 color: p.surface,
                 children: <Widget>[
                   GlassListTile(
@@ -139,8 +135,6 @@ final class MigrationExtensionsView extends ConsumerWidget {
               )
             else
               GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
                 color: p.surface,
                 children: <Widget>[
                   for (final UnisourceCatalogEntry entry in installedEntries)
@@ -162,8 +156,6 @@ final class MigrationExtensionsView extends ConsumerWidget {
             if (installedEntries.isEmpty && migration.availableCatalog.isNotEmpty) ...<Widget>[
               KomaSectionHeader(title: 'Available to Install', count: migration.availableCatalog.length),
               GlassGroupedSection(
-                surfaceStyle: GlassSurfaceStyle.solid,
-                shape: komaSectionShape,
                 color: p.surface,
                 children: <Widget>[
                   for (final UnisourceCatalogEntry entry in migration.availableCatalog.take(30))

@@ -101,8 +101,6 @@ final class RepositoriesView extends HookConsumerWidget {
               if (library.errorMessage != null) ...<Widget>[
                 const SizedBox(height: 12),
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     GlassListTile(
@@ -115,8 +113,6 @@ final class RepositoriesView extends HookConsumerWidget {
               KomaSectionHeader(title: 'Saved Repositories', count: repos.length),
               if (repos.isEmpty)
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     GlassListTile(
@@ -130,8 +126,6 @@ final class RepositoriesView extends HookConsumerWidget {
                 )
               else
                 GlassGroupedSection(
-                  surfaceStyle: GlassSurfaceStyle.solid,
-                  shape: komaSectionShape,
                   color: p.surface,
                   children: <Widget>[
                     for (final String url in repos)

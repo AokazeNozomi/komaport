@@ -56,8 +56,6 @@ final class SettingsSheet extends ConsumerWidget {
                 children: <Widget>[
                   const KomaSectionHeader(title: 'Appearance', padding: EdgeInsetsDirectional.fromSTEB(4, 4, 4, 8)),
                   GlassGroupedSection(
-                    surfaceStyle: GlassSurfaceStyle.solid,
-                    shape: komaSectionShape,
                     color: p.sheetCard,
                     children: <Widget>[
                       Padding(
@@ -80,8 +78,6 @@ final class SettingsSheet extends ConsumerWidget {
                     padding: EdgeInsetsDirectional.fromSTEB(4, 18, 4, 8),
                   ),
                   GlassGroupedSection(
-                    surfaceStyle: GlassSurfaceStyle.solid,
-                    shape: komaSectionShape,
                     color: p.sheetCard,
                     children: <Widget>[
                       GlassListTile(
@@ -103,8 +99,6 @@ final class SettingsSheet extends ConsumerWidget {
                   ),
                   const KomaSectionHeader(title: 'About', padding: EdgeInsetsDirectional.fromSTEB(4, 18, 4, 8)),
                   GlassGroupedSection(
-                    surfaceStyle: GlassSurfaceStyle.solid,
-                    shape: komaSectionShape,
                     color: p.sheetCard,
                     children: <Widget>[
                       GlassListTile(

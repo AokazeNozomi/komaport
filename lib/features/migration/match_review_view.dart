@@ -66,8 +66,6 @@ final class MatchReviewView extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             GlassGroupedSection(
-              surfaceStyle: GlassSurfaceStyle.solid,
-              shape: komaSectionShape,
               color: p.surface,
               children: <Widget>[
                 for (final (int index, ReviewMatchItem item) in migration.reviewItems.indexed)

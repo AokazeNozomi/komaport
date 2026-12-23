@@ -30,7 +30,7 @@ dependencies:
     path: packages/komaport_core
   komaport_ui:
     path: packages/komaport_ui
-  liquid_glass_widgets: ^1.32.0
+  liquid_glass_renderer: ^1.0.0-dev.3
   logging: ^1.2.0
   package_info_plus: ^10.2.2
   path: ^1.9.0
@@ -57,6 +57,7 @@ dependency_overrides:
       url: https://github.com/AokazeNozomi/unisource.git
       path: third_party/flutter_inappwebview_linux_stub
       ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
+  hooks: ^2.0.2
   propertylistserialization:
     path: third_party/propertylistserialization
 
