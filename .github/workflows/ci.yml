@@ -80,8 +80,6 @@ jobs:
             architecture: x64
           - os: windows-latest
             architecture: x64
-          - os: macos-15
-            architecture: arm64
     steps:
       - name: Enable Git Long Paths
         if: runner.os == 'Windows'
@@ -232,10 +230,11 @@ jobs:
           allowUpdates: true
           omitBodyDuringUpdate: true
 
-  build_ios:
-    name: Build Flutter for iOS (Unsigned)
+  build_apple:
+    name: Test & Build (macOS / iOS)
     needs: [test]
     if: ${{ !failure() && !cancelled() }}
+    timeout-minutes: 45
     runs-on: macos-15
     steps:
       - name: Checkout
@@ -258,52 +257,16 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build Unsigned IPA
-        run: |
-          flutter build ios --release --no-codesign
-          cd build/ios/iphoneos
-          mkdir -p Payload
-          ln -s ../Runner.app Payload/Runner.app
-          zip -r "komaport-${{ github.ref_name }}-ios.ipa" Payload
+      - name: Test komaport_core
+        working-directory: packages/komaport_core
+        run: dart test
 
-      - name: Upload IPA
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: komaport-${{ github.ref_name }}-ios
-          path: build/ios/iphoneos/komaport-*.ipa
+      - name: Test komaport_cli
+        working-directory: packages/komaport_cli
+        run: dart test
 
-      - name: Release IPA
-        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
-        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
-        with:
-          artifacts: build/ios/iphoneos/komaport-*.ipa
-          allowUpdates: true
-          omitBodyDuringUpdate: true
-
-  build_macos:
-    name: Build Flutter for macOS
-    needs: [test]
-    if: ${{ !failure() && !cancelled() }}
-    runs-on: macos-15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          architecture: arm64
-          cache: true
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          toolchain: stable
-
-      - name: Install dependencies
-        run: flutter pub get
+      - name: Test KomaPort Flutter app
+        run: flutter test
 
       - name: Build macOS App Archive
         run: |
@@ -323,6 +286,58 @@ jobs:
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
         with:
           artifacts: build/komaport-*-macos.zip
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+      - name: Clean macOS build artifacts
+        run: rm -rf build/macos "build/komaport-${{ github.ref_name }}-macos.zip"
+
+      - name: Build Unsigned IPA
+        run: |
+          flutter build ios --release --no-codesign
+          cd build/ios/iphoneos
+          rm -rf Payload
+          mkdir -p Payload
+          ln -s ../Runner.app Payload/Runner.app
+          zip -r "komaport-${{ github.ref_name }}-ios.ipa" Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: komaport-${{ github.ref_name }}-ios
+          path: build/ios/iphoneos/komaport-*.ipa
+
+      - name: Release IPA
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/ios/iphoneos/komaport-*.ipa
+          allowUpdates: true
+          omitBodyDuringUpdate: true
+
+      - name: Clean iOS build artifacts
+        run: rm -rf build/ios
+
+      - name: Build CLI bundle (macos-arm64)
+        working-directory: packages/komaport_cli
+        run: dart build cli
+
+      - name: Package CLI (macos-arm64)
+        run: |
+          mkdir -p build/cli-out
+          tar -czf "build/cli-out/komaport-${{ github.ref_name }}-cli-macos-arm64.tar.gz" -C "packages/komaport_cli/build/cli/macos_arm64/bundle" .
+
+      - name: Upload CLI Archive (macos-arm64)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: komaport-${{ github.ref_name }}-cli-macos-arm64
+          path: build/cli-out/*
+
+      - name: Release CLI Archive (macos-arm64)
+        if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/v')
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
+        with:
+          artifacts: build/cli-out/*
           allowUpdates: true
           omitBodyDuringUpdate: true
 
@@ -444,10 +459,6 @@ jobs:
             architecture: x64
             label: windows-x64
             bundle_dir: windows_x64
-          - os: macos-15
-            architecture: arm64
-            label: macos-arm64
-            bundle_dir: macos_arm64
     steps:
       - name: Enable Git Long Paths
         if: runner.os == 'Windows'
