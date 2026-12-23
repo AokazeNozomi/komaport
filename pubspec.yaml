@@ -2,7 +2,7 @@ name: komaport
 description: Convert manga reader backups and migrate libraries across Aidoku, Paperback, Tachiyomi/Mihon, and Mangayomi.
 publish_to: none
 
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.0

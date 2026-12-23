@@ -3,7 +3,7 @@ description: >-
   Portable manga backup conversion core: Aidoku, Paperback, and Tachiyomi/Mihon
   codecs, normalized library data, chapter reconciliation, loss accounting,
   destination writers, and migration pipeline built directly on Unisource contracts.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/AokazeNozomi/komaport
 issue_tracker: https://github.com/AokazeNozomi/komaport/issues
 publish_to: none

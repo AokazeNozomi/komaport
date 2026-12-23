@@ -1,6 +1,6 @@
 name: komaport_cli
 description: Command-line tool and local conversion server for KomaPort.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/AokazeNozomi/komaport
 issue_tracker: https://github.com/AokazeNozomi/komaport/issues
 publish_to: none

@@ -104,7 +104,7 @@ final class SettingsSheet extends ConsumerWidget {
                       GlassListTile(
                         title: Text('KomaPort', style: TextStyle(color: p.labelPrimary)),
                         trailing: Text(
-                          '0.1.0',
+                          '0.2.0',
                           style: TextStyle(
                             fontSize: 14,
                             color: p.labelSecondary,
