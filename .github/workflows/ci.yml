@@ -235,7 +235,7 @@ jobs:
     needs: [test]
     if: ${{ !failure() && !cancelled() }}
     timeout-minutes: 45
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -245,14 +245,8 @@ jobs:
         with:
           channel: ${{ env.FLUTTER_CHANNEL }}
           flutter-version: ${{ env.FLUTTER_VERSION }}
-          architecture: arm64
+          architecture: x64
           cache: true
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          toolchain: stable
-          targets: aarch64-apple-ios
 
       - name: Install dependencies
         run: flutter pub get
@@ -320,7 +314,7 @@ jobs:
 
       - name: Build CLI bundle (macos-arm64)
         working-directory: packages/komaport_cli
-        run: dart build cli
+        run: dart build cli --target-os macos --target-arch arm64 -o build/cli/macos_arm64
 
       - name: Package CLI (macos-arm64)
         run: |
