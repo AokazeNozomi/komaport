@@ -5,7 +5,7 @@
 /// (`UnisourceSession`, `UnisourceLoader`, `UnisourceCatalogEntry`).
 library;
 
-export 'package:source_runtime/source_contracts.dart'
+export 'package:unisource_api/unisource_api.dart'
     show
         ArtifactByteCache,
         ContentKind,

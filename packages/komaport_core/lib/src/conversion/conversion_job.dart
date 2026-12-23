@@ -12,7 +12,7 @@ import 'package:komaport_core/src/conversion/format_registry.dart';
 import 'package:komaport_core/src/conversion/migration_pipeline.dart';
 import 'package:komaport_core/src/conversion/repository_trust.dart';
 import 'package:komaport_core/src/conversion/runtime_registry.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// Where a finished conversion is published (a platform I/O adapter).
 abstract interface class ConversionOutput {

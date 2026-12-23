@@ -1,5 +1,5 @@
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource/unisource.dart';
 
 /// A test source identity for [sourceId].
 SourceIdentity testIdentity(String sourceId, {String ecosystem = 'test', String digest = 'digest'}) => SourceIdentity(

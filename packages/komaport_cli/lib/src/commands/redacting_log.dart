@@ -1,4 +1,4 @@
-import 'package:source_runtime/source_runtime.dart';
+import 'package:unisource/io.dart';
 
 /// The CLI log sink. Every line — zone-captured `print`s from plugins and
 /// the pipeline, worker/helper stderr, and HTTP/browser traces — passes

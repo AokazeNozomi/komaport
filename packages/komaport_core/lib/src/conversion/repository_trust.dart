@@ -1,4 +1,4 @@
-import 'package:source_runtime/source_contracts.dart' show TrustFailure, TrustFailureReason;
+import 'package:unisource_api/unisource_api.dart' show TrustFailure, TrustFailureReason;
 
 /// A request to trust a repository's signing identity: shown when the
 /// fingerprint is first seen, or differs from the one previously trusted.

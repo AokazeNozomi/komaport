@@ -5,7 +5,7 @@ import 'package:args/command_runner.dart';
 import 'package:characters/characters.dart';
 import 'package:komaport_cli/komaport_cli.dart';
 import 'package:komaport_cli/src/commands/terminal_ui.dart';
-import 'package:source_runtime/source_runtime.dart' show Redactor, isSecretLikeSettingKey;
+import 'package:unisource/io.dart' show Redactor, isSecretLikeSettingKey;
 
 export 'package:komaport_core/komaport_core.dart' show autoAcceptMatches;
 

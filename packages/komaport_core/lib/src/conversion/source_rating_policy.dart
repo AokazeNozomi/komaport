@@ -1,4 +1,4 @@
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// Which sources a user may pick, by content rating.
 ///

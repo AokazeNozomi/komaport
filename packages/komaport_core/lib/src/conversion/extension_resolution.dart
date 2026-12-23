@@ -1,6 +1,6 @@
 import 'package:komaport_core/src/conversion/extension_settings.dart';
 import 'package:komaport_core/src/conversion/selection_port.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// How a host answers a [SourceSelectionRequest] from the user's named
 /// extensions and sources.

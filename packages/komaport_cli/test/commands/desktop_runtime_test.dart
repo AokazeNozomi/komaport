@@ -5,11 +5,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:checks/checks.dart';
-import 'package:desktop_webview/desktop_webview.dart';
 import 'package:komaport_cli/src/commands/desktop_runtime.dart';
 import 'package:path/path.dart' as p;
-import 'package:source_runtime/source_runtime.dart';
 import 'package:test/scaffolding.dart';
+import 'package:unisource/io.dart';
 import 'package:unisource/tachi.dart';
 
 /// M1: a compiled CLI never uses development layouts planted in a parent
@@ -30,8 +29,7 @@ void main() {
       p.join(
         shared.path,
         'packages',
-        'platforms',
-        'desktop_webview',
+        'unisource_webview',
         'build',
         'helper',
         RuntimeArtifactManifest.fileName,
@@ -107,8 +105,7 @@ void main() {
       p.join(
         shared.path,
         'packages',
-        'platforms',
-        'desktop_webview',
+        'unisource_webview',
         'build',
         'helper',
         RuntimeArtifactManifest.fileName,

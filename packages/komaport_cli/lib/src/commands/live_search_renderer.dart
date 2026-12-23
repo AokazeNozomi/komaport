@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:komaport_cli/src/commands/terminal_ui.dart';
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource/unisource.dart';
 
 /// Lifecycle state of a single plugin during a live search.
 enum PluginSearchState { searching, done, failed }

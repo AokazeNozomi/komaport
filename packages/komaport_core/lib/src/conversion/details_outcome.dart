@@ -1,5 +1,5 @@
 import 'package:komaport_core/src/conversion/source_models.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// A confirmed destination snapshot: fetched metadata and complete, immutable
 /// chapter list bound to the durable [NativeMangaRef] it was fetched by.

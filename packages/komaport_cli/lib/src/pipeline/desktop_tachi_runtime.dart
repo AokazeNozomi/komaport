@@ -4,9 +4,8 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_runtime.dart';
+import 'package:unisource/io.dart';
 import 'package:unisource/tachi.dart';
-import 'package:unisource/unisource.dart';
 
 /// Downloads over HTTP(S); non-200 responses throw.
 Future<Uint8List> httpTachiFetch(Uri url) async {

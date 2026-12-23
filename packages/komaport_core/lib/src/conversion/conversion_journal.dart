@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:komaport_core/src/conversion/details_outcome.dart';
 import 'package:komaport_core/src/conversion/match_confirmation.dart';
 import 'package:komaport_core/src/reconciliation/chapter_decisions.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// How a manga's match was decided. Only decisions are journaled; a manga
 /// without a confirmed match is searched again on resume.

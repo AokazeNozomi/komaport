@@ -7,7 +7,7 @@ import 'package:komaport_core/src/conversion/source_manga_data.dart';
 import 'package:komaport_core/src/conversion/source_models.dart';
 import 'package:komaport_core/src/reconciliation/chapter_decisions.dart';
 import 'package:komaport_core/src/reconciliation/chapter_reconciler.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// Fetches a confirmed or candidate manga by its native reference.
 typedef FetchDetails = Future<DetailsOutcome> Function(NativeMangaRef ref);

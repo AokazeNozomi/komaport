@@ -1,6 +1,6 @@
 import 'package:komaport_core/src/conversion/backup_format.dart';
 import 'package:komaport_core/src/conversion/repository_trust.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// Context handed to a [DestinationRuntime] when it constructs its
 /// [UnisourceLoader].

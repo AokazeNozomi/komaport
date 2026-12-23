@@ -23,8 +23,9 @@ void main() {
     final forbidden = RegExp(
       r'''^\s*(import|export)\s+['"]('''
       'dart:io|dart:ffi|dart:isolate|package:flutter|package:komaport_cli|'
-      'package:unisource/|package:aidoku_plugin_loader|package:http/|package:sqflite|'
-      r'package:source_runtime/source_runtime\.dart|package:source_runtime/src/)',
+      'package:unisource/|package:unisource_runner/|package:unisource_webview/|'
+      'package:unisource_flutter/|package:aidoku_plugin_loader|package:http/|package:sqflite|'
+      'package:unisource_api/src/)',
       multiLine: true,
     );
     final offenders = <String>[];

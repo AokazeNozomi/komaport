@@ -6,7 +6,7 @@ import 'package:komaport_cli/src/commands/manga_details_screen.dart';
 import 'package:komaport_cli/src/commands/migration_dashboard_renderer.dart';
 import 'package:komaport_cli/src/commands/terminal_ui.dart';
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource/unisource.dart';
 
 // ---------------------------------------------------------------------------
 // State

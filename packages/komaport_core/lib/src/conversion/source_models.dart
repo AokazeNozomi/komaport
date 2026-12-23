@@ -1,7 +1,7 @@
 import 'package:komaport_core/src/common/normalize_chapter_number.dart';
 import 'package:komaport_core/src/conversion/chapter_data.dart';
 import 'package:komaport_core/src/conversion/details_outcome.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// One search hit returned by a [UnisourceSession]. Carries the source's
 /// durable [NativeMangaRef] — never only a handle-like key string.

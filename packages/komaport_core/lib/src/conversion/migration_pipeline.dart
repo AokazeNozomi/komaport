@@ -22,7 +22,7 @@ import 'package:komaport_core/src/conversion/stable_keys.dart';
 import 'package:komaport_core/src/conversion/target_backup_builder.dart';
 import 'package:komaport_core/src/exceptions/migration_exception.dart';
 import 'package:komaport_core/src/reconciliation/chapter_decisions.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// A built and structurally validated destination document, its exact
 /// serialized [bytes], and its complete accounting.

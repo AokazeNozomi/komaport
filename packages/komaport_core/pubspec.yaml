@@ -22,18 +22,18 @@ dependencies:
   meta: ^1.12.0
   propertylistserialization: ^1.5.0
   protobuf: ^3.1.0
-  source_runtime:
+  unisource_api:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/sources/source_runtime
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
+      path: packages/unisource_api
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
 
 dev_dependencies:
   app_lints:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/app_lints
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
   build_runner: ^2.4.11
   checks: ^0.3.0
   dart_mappable_builder: ^4.2.3

@@ -12,9 +12,8 @@ import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod/misc.dart' show Override;
-import 'package:source_runtime_flutter/source_runtime_flutter_io.dart';
-import 'package:unisource/io.dart';
 import 'package:unisource/tachi.dart';
+import 'package:unisource_flutter/io.dart';
 
 final Logger _log = Logger('runtime_bootstrap');
 
@@ -30,7 +29,7 @@ Future<List<Override>> startPlatformRuntimeOverrides() async {
     final Directory supportDir = await getApplicationSupportDirectory();
     final storageRoot = Directory(p.join(supportDir.path, 'unisource'))..createSync(recursive: true);
 
-    final SourceOutcome<SourceRuntimeHost> started = await SourceRuntimeHost.start(
+    final SourceOutcome<SourceRuntimeHost> started = await startUnisourceHost(
       SourceRuntimeHostConfig(
         storageDirectoryPath: storageRoot.path,
         navigatorKey: rootNavigatorKey,
@@ -99,7 +98,7 @@ final class _LocalUnisourceRuntimes implements TachiHostRuntime {
 
   final SourceRuntimeHost host;
   ConversionOwner? _owner;
-  TachiRuntimeScope? _tachiScope;
+  IoTachiRuntimeScope? _tachiScope;
 
   late final Map<SourceEcosystem, FileArtifactByteCache> _caches = <SourceEcosystem, FileArtifactByteCache>{
     for (final SourceEcosystem eco in SourceEcosystem.values)
@@ -154,7 +153,7 @@ final class _LocalUnisourceRuntimes implements TachiHostRuntime {
   Future<void> attach(ConversionOwner owner) {
     _owner = owner;
     return owner.adopt(() async {
-      final TachiRuntimeScope? scope = _tachiScope;
+      final IoTachiRuntimeScope? scope = _tachiScope;
       _tachiScope = null;
       await scope?.close();
     });
@@ -177,12 +176,12 @@ final class _LocalUnisourceRuntimes implements TachiHostRuntime {
         RuntimeUnavailableFailure('No conversion owns the Tachi runtime'),
       );
     }
-    final TachiRuntimeScope? existing = _tachiScope;
+    final IoTachiRuntimeScope? existing = _tachiScope;
     if (existing != null) return SourceSuccess<TachiRuntime>(existing.runtime);
-    final SourceOutcome<TachiRuntimeScope> opened = host.openTachiScope();
+    final SourceOutcome<IoTachiRuntimeScope> opened = host.openIoTachiScope();
     return switch (opened) {
-      SourceFailed<TachiRuntimeScope>(:final SourceFailure failure) => SourceFailed<TachiRuntime>(failure),
-      SourceSuccess<TachiRuntimeScope>(value: final TachiRuntimeScope value) => () {
+      SourceFailed<IoTachiRuntimeScope>(:final SourceFailure failure) => SourceFailed<TachiRuntime>(failure),
+      SourceSuccess<IoTachiRuntimeScope>(value: final IoTachiRuntimeScope value) => () {
         _tachiScope = value;
         return SourceSuccess<TachiRuntime>(value.runtime);
       }(),

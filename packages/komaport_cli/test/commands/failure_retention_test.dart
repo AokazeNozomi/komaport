@@ -8,8 +8,8 @@ import 'package:komaport_cli/src/commands/live_search_select.dart';
 import 'package:komaport_cli/src/commands/migration_dashboard.dart';
 import 'package:komaport_cli/src/commands/terminal_ui.dart';
 import 'package:komaport_core/komaport_core.dart';
-import 'package:source_runtime/source_contracts.dart';
 import 'package:test/scaffolding.dart';
+import 'package:unisource/unisource.dart';
 
 import '../support/test_refs.dart';
 

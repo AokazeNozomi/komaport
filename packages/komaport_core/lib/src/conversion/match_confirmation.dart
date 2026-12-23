@@ -1,7 +1,7 @@
 import 'package:komaport_core/src/conversion/details_outcome.dart';
 import 'package:komaport_core/src/conversion/source_manga_data.dart';
 import 'package:komaport_core/src/conversion/source_models.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// The selection UI's decision for one source manga, plus everything the
 /// pipeline later learned about it.

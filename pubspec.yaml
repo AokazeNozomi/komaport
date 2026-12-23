@@ -38,16 +38,16 @@ dependencies:
   riverpod: ^3.0.0
   riverpod_annotation: ^4.0.0
   shared_preferences: ^2.3.3
-  source_runtime_flutter:
-    git:
-      url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/sources/source_runtime_flutter
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
   unisource:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/unisource
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
+  unisource_flutter:
+    git:
+      url: https://github.com/AokazeNozomi/unisource.git
+      path: packages/unisource_flutter
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
   url_launcher: ^6.3.3
   window_manager: ^0.5.1
 
@@ -56,7 +56,7 @@ dependency_overrides:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: third_party/flutter_inappwebview_linux_stub
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
   propertylistserialization:
     path: third_party/propertylistserialization
 
@@ -65,7 +65,7 @@ dev_dependencies:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
       path: packages/dev/app_lints
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
   build_runner: ^2.13.1
   checks: ^0.3.0
   dart_mappable_builder: ^4.2.3
@@ -75,11 +75,11 @@ dev_dependencies:
     path: packages/komaport_cli
   riverpod_generator: ^4.0.0
   riverpod_lint: ^3.2.0
-  source_runtime_testing:
+  unisource_test:
     git:
       url: https://github.com/AokazeNozomi/unisource.git
-      path: packages/dev/source_runtime_testing
-      ref: d98ebeaae8bd924041e6207027de93d23cbff8d3
+      path: packages/dev/unisource_test
+      ref: bc735f4cd264fe50aaef79eba79fe8069c8122dd
 
 flutter:
   uses-material-design: true

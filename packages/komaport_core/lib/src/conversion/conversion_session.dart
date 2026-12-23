@@ -3,7 +3,7 @@ import 'package:komaport_core/src/conversion/conversion_journal.dart';
 import 'package:komaport_core/src/conversion/selection_port.dart';
 import 'package:komaport_core/src/conversion/source_language_policy.dart';
 import 'package:komaport_core/src/conversion/source_rating_policy.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// The collaborators of one conversion run: user decisions, journal, policies,
 /// and progress reporting.

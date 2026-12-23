@@ -6,8 +6,8 @@ import 'dart:typed_data';
 import 'package:checks/checks.dart';
 import 'package:komaport_cli/komaport_cli.dart';
 import 'package:komaport_cli/src/commands/conversion_composition.dart';
-import 'package:source_runtime/source_contracts.dart';
 import 'package:test/scaffolding.dart';
+import 'package:unisource/unisource.dart';
 
 const _aidokuId = SourceIdentity(
   ecosystem: 'aidoku',

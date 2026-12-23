@@ -20,7 +20,7 @@ import 'package:komaport_core/src/formats/paperback/paperback_backup_library_tab
 import 'package:komaport_core/src/formats/paperback/paperback_backup_manga_info.dart';
 import 'package:komaport_core/src/formats/paperback/paperback_backup_source_manga.dart';
 import 'package:komaport_core/src/reconciliation/chapter_reconciler.dart';
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// The "unknown date" Paperback stores for a non-nullable timestamp with no
 /// value: the Unix epoch, which `PaperbackDateCodec.classify` reads back as

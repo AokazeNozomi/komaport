@@ -6,7 +6,6 @@ import 'dart:typed_data';
 
 import 'package:args/args.dart';
 import 'package:args/command_runner.dart';
-import 'package:desktop_webview/desktop_webview.dart' show DesktopBrowserPort;
 import 'package:komaport_cli/komaport_cli.dart';
 import 'package:komaport_cli/src/commands/chapter_resolve_screen.dart';
 import 'package:komaport_cli/src/commands/conversion_composition.dart';

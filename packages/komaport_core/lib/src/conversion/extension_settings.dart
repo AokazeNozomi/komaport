@@ -1,4 +1,4 @@
-import 'package:source_runtime/source_contracts.dart';
+import 'package:unisource_api/unisource_api.dart';
 
 /// Whether [entry] hosts the runtime source [sourceId].
 bool entryHostsSource(UnisourceCatalogEntry entry, String sourceId) =>

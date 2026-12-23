@@ -14,8 +14,8 @@ import 'package:komaport_cli/src/commands/file_stores.dart';
 import 'package:komaport_cli/src/commands/redacting_log.dart';
 import 'package:komaport_core/komaport_core.dart' show UserExtensionSettings;
 import 'package:path/path.dart' as p;
-import 'package:source_runtime/source_runtime.dart';
 import 'package:test/scaffolding.dart';
+import 'package:unisource/io.dart';
 
 void main() {
   group('CLI log redaction (KTD9)', () {

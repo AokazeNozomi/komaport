@@ -26,15 +26,15 @@ plugins {
 include(":app")
 
 // Android Tachi source host: shares the desktop worker's platform-neutral
-// sources; source_runtime_android depends on it. Resolved dynamically from
+// sources; unisource_android depends on it. Resolved dynamically from
 // `.dart_tool/package_config.json` so `unisource` works as a pub git or path
 // dependency without requiring a git submodule.
 val tachiSourceHostDir = run {
     val pkgConfig = file("../.dart_tool/package_config.json")
     require(pkgConfig.exists()) { "Missing ${pkgConfig.absolutePath}; run `flutter pub get` first." }
-    val match = Regex(""""name"\s*:\s*"source_runtime_android"[^}]*?"rootUri"\s*:\s*"([^"]+)"""")
+    val match = Regex(""""name"\s*:\s*"unisource_android"[^}]*?"rootUri"\s*:\s*"([^"]+)"""")
         .find(pkgConfig.readText())
-        ?: error("Package `source_runtime_android` not found in ${pkgConfig.absolutePath}")
+        ?: error("Package `unisource_android` not found in ${pkgConfig.absolutePath}")
     val rootUri = match.groupValues[1]
     val pkgDir = if (rootUri.startsWith("file:")) {
         file(java.net.URI(rootUri))
